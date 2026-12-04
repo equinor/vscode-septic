@@ -9,13 +9,10 @@
           Nfix=  1
           Unit=  ""
           Meas=  0
-       GrpMask=  0000000000000000000000000000001
-       GrpType=  0000000000000000000000000000000
           Span=  10
 MeasValidation=  OFF
  MeasHighLimit=  1e+10
   MeasLowLimit=  -1e+10
-         Color=  BLACK
      HighLimit=  0
       LowLimit=  0
        MaxDiff=  0

@@ -14,3 +14,7 @@
 MeasValidation=  OFF
  MeasHighLimit=  1e+10
   MeasLowLimit=  -1e+10
+ MeasMaxChange=  0
+MeasMaxChangeHold=  0
+MeasFreezeTolerance=  0
+MeasFreezeSamples=  10

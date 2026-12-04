@@ -2,16 +2,20 @@
   Dvr:           DvrName
          Text1=  ""
          Text2=  ""
-          Mode=  STOPPED
        PlotMax=  100
        PlotMin=  0
       PlotSpan=  -1
           Nfix=  1
           Unit=  ""
           Meas=  0
-       GrpMask=  0000000000000000000000000000001
-       GrpType=  0000000000000000000000000000000
-          Span=  10
 MeasValidation=  OFF
  MeasHighLimit=  1e+10
   MeasLowLimit=  -1e+10
+ MeasMaxChange=  0
+MeasMaxChangeHold=  0
+MeasFreezeTolerance=  0
+MeasFreezeSamples=  10
+          Mode=  STOPPED
+       GrpMask=  0000000000000000000000000000001
+       GrpType=  0000000000000000000000000000000
+          Span=  10
