@@ -75,6 +75,20 @@
   description: Chart Serie
   prefix: chartserie
 - body:
+  - '  ColAModel:     ${1:ColAModelName}'
+  description: ''
+  prefix: colamodel
+- body:
+  - '  ColAProc:      ${1:ColAProcName}'
+  - '        Volume=  100'
+  - '        Height=  2000'
+  - '       Density=  700'
+  - Compressibility=  500
+  - ProductionIndex=  8
+  description: Nonlinear process, where the models are taken from the subr with same
+    ID
+  prefix: colaproc
+- body:
   - '  ColumnList:    ${1:ColumnListName}'
   - '       Heading=  "${2}"'
   - '       Tooltip=  ""'
@@ -97,18 +111,17 @@
   - '  Cvr:           ${1:CvrName}'
   - '         Text1=  ""'
   - '         Text2=  ""'
-  - '          Mode=  STOPPED'
-  - '          Auto=  OFF'
   - '       PlotMax=  100'
   - '       PlotMin=  0'
   - '      PlotSpan=  -1'
   - '          Nfix=  ${2:1}'
-  - '        MaxChg=  -1'
   - '          Unit=  "${3}"'
   - '          Meas=  0'
+  - '          Mode=  STOPPED'
   - '       GrpMask=  0000000000000000000000000000001'
   - '       GrpType=  0000000000000000000000000000000'
   - '          Span=  10'
+  - '        MaxChg=  -1'
   - '     SetPntOff=  0'
   - '       HighOff=  100'
   - '        LowOff=  0'
@@ -143,6 +156,10 @@
   - MeasValidation=  OFF
   - ' MeasHighLimit=  1e+10'
   - '  MeasLowLimit=  -1e+10'
+  - ' MeasMaxChange=  0'
+  - MeasMaxChangeHold=  0
+  - MeasFreezeTolerance=  0
+  - MeasFreezeSamples=  10
   - '        LockHL=  OFF'
   - '        LockSP=  OFF'
   - '        LockLL=  OFF'
@@ -185,19 +202,23 @@
   - '  Dvr:           ${1:DvrName}'
   - '         Text1=  ""'
   - '         Text2=  ""'
-  - '          Mode=  STOPPED'
   - '       PlotMax=  100'
   - '       PlotMin=  0'
   - '      PlotSpan=  -1'
   - '          Nfix=  ${2:1}'
   - '          Unit=  "${3}"'
   - '          Meas=  0'
-  - '       GrpMask=  0000000000000000000000000000001'
-  - '       GrpType=  0000000000000000000000000000000'
-  - '          Span=  10'
   - MeasValidation=  OFF
   - ' MeasHighLimit=  1e+10'
   - '  MeasLowLimit=  -1e+10'
+  - ' MeasMaxChange=  0'
+  - MeasMaxChangeHold=  0
+  - MeasFreezeTolerance=  0
+  - MeasFreezeSamples=  10
+  - '          Mode=  STOPPED'
+  - '       GrpMask=  0000000000000000000000000000001'
+  - '       GrpType=  0000000000000000000000000000000'
+  - '          Span=  10'
   description: Disturbance Variable
   prefix: dvr
 - body:
@@ -242,9 +263,14 @@
   - '      PlotSpan=  -1'
   - '          Nfix=  ${2:1}'
   - '          Unit=  "${3}"'
-  - '       GrpMask=  0000000000000000000000000000001'
-  - '       GrpType=  0000000000000000000000000000000'
   - '          Span=  10'
+  - MeasValidation=  OFF
+  - ' MeasHighLimit=  1e+10'
+  - '  MeasLowLimit=  -1e+10'
+  - ' MeasMaxChange=  0'
+  - MeasMaxChangeHold=  0
+  - MeasFreezeTolerance=  0
+  - MeasFreezeSamples=  10
   - '          Meas=  0'
   - '     UserInput=  ${4|OFF,BOOL,ENUM,INT,DOUBLE,ON|}'
   - '     UserEnums=  1'
@@ -254,7 +280,6 @@
   - '      MinInput=  0'
   - '      MaxInput=  100'
   - ValidationLimit=  -1
-  - '         Color=  BLACK'
   description: Estimated/calculated Variable
   prefix: evr
 - body:
@@ -515,18 +540,17 @@
   - '  Mvr:           ${1:MvrName}'
   - '         Text1=  ""'
   - '         Text2=  ""'
-  - '          Mode=  STOPPED'
-  - '          Auto=  OFF'
   - '       PlotMax=  100'
   - '       PlotMin=  0'
   - '      PlotSpan=  -1'
   - '          Nfix=  1'
-  - '        MaxChg=  -1'
   - '          Unit=  ""'
   - '          Meas=  0'
+  - '          Mode=  STOPPED'
   - '       GrpMask=  0000000000000000000000000000001'
   - '       GrpType=  0000000000000000000000000000000'
   - '          Span=  10'
+  - '        MaxChg=  -1'
   - '        HighOn=  1e+10'
   - '         LowOn=  -1e+10'
   - '  ProcessValue=  0'
@@ -543,6 +567,10 @@
   - MeasValidation=  OFF
   - ' MeasHighLimit=  1e+10'
   - '  MeasLowLimit=  -1e+10'
+  - ' MeasMaxChange=  0'
+  - MeasMaxChangeHold=  0
+  - MeasFreezeTolerance=  0
+  - MeasFreezeSamples=  10
   - '        LockHL=  OFF'
   - '        LockIV=  OFF'
   - '        LockLL=  OFF'
@@ -659,13 +687,10 @@
   - '          Nfix=  1'
   - '          Unit=  ""'
   - '          Meas=  0'
-  - '       GrpMask=  0000000000000000000000000000001'
-  - '       GrpType=  0000000000000000000000000000000'
   - '          Span=  10'
   - MeasValidation=  OFF
   - ' MeasHighLimit=  1e+10'
   - '  MeasLowLimit=  -1e+10'
-  - '         Color=  BLACK'
   - '     HighLimit=  0'
   - '      LowLimit=  0'
   - '       MaxDiff=  0'
@@ -893,6 +918,10 @@
   - MeasValidation=  OFF
   - ' MeasHighLimit=  1e+10'
   - '  MeasLowLimit=  -1e+10'
+  - ' MeasMaxChange=  0'
+  - MeasMaxChangeHold=  0
+  - MeasFreezeTolerance=  0
+  - MeasFreezeSamples=  10
   description: "State Variable\r\n  Use with subroutine model (SubrModl) for a variable\
     \ with nominal response calulated by the model. Transport\r\n  mechanism to/from\
     \ model is identical to a Cvr"
@@ -977,13 +1006,14 @@
   - '          Nfix=  ${2:1}'
   - '          Unit=  "${3}"'
   - '          Meas=  0'
-  - '       GrpMask=  0000000000000000000000000000001'
-  - '       GrpType=  0000000000000000000000000000000'
   - '          Span=  10'
   - MeasValidation=  OFF
   - ' MeasHighLimit=  1e+10'
   - '  MeasLowLimit=  -1e+10'
-  - '         Color=  BLACK'
+  - ' MeasMaxChange=  0'
+  - MeasMaxChangeHold=  0
+  - MeasFreezeTolerance=  0
+  - MeasFreezeSamples=  10
   - '    OutputType=  DOUBLE'
   - '   OutputEnums=  1'
   - '                 ""'
