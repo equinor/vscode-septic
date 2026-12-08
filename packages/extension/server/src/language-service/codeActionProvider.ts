@@ -21,6 +21,7 @@ import {
     SepticObject,
     SepticTokenType,
     SepticDiagnosticCode,
+    disableDiagnosticRegex,
 } from "@equinor/septic-config-lib";
 import { WorkspaceEditBuilder } from "../util/editBuilder";
 import { SettingsManager } from "../settings";
@@ -245,9 +246,6 @@ export function getCodeActionGenerateCalc(
     return codeActions;
 }
 
-const disableDiagnosticRegex =
-    /\/\/\s+noqa\b(?::([ \w,]*))?|\{#\s+noqa\b(?::([ \w,]*))?\s*#\}/i;
-
 function isOnlyIgnoreCommentsOnSameLine(
     comments: SepticComment[],
     pos: Position,
@@ -336,7 +334,10 @@ function createUpdateIgnoreCommentEdit(
     const editBuilder = new WorkspaceEditBuilder();
     let text: string;
     if (comment.type === SepticTokenType.jinjaComment) {
-        text = `{# noqa: ${[...existingCodes, code].join(", ")} #}`;
+        const openingControl = comment.content.startsWith("{#-") ? "-" : "";
+        const closingControl = comment.content.endsWith("-#}") ? "-" : "";
+        const codes = [...existingCodes, code].join(", ");
+        text = `{#${openingControl} noqa: ${codes} ${closingControl}#}`;
     } else {
         text = `// noqa: ${[...existingCodes, code].join(", ")}`;
     }

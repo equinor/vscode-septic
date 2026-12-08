@@ -592,6 +592,11 @@ describe("Test regex for disabling diagnostics", () => {
         );
         expect(disableDiagnosticRegex.test("{# noqa #}")).to.equal(true);
         expect(disableDiagnosticRegex.test("{# noqa: E102 #}")).to.equal(true);
+        expect(disableDiagnosticRegex.test("{#- noqa: E102 #}")).to.equal(true);
+        expect(disableDiagnosticRegex.test("{# noqa: E102 -#}")).to.equal(true);
+        expect(disableDiagnosticRegex.test("{#- noqa: E102 -#}")).to.equal(
+            true,
+        );
         expect(disableDiagnosticRegex.test("{# noqa: E102, E201 #}")).to.equal(
             true,
         );
@@ -604,6 +609,20 @@ describe("Test regex for disabling diagnostics", () => {
 });
 
 describe("Test disabling of diagnostics", () => {
+    it("Expect no diagnostics for each Jinja whitespace-control variant", () => {
+        const comments = [
+            "{# noqa: W101, W402 #}",
+            "{#- noqa: W101, W402 #}",
+            "{# noqa: W101, W402 -#}",
+            "{#- noqa: W101, W402 -#}",
+        ];
+
+        for (const comment of comments) {
+            const cnfg = parseSepticForTest(`\n        Mvr: 1234 ${comment}\n`);
+            expect(getDiagnostics(cnfg, cnfg)).to.have.length(0);
+        }
+    });
+
     it("Expect no diagnostics for disabled line using line comment", () => {
         const text = `
         Mvr: 1234 // noqa

@@ -27,6 +27,7 @@ export {
     validateStandAloneCalc,
     SepticDiagnosticLevel,
     SepticDiagnosticCode,
+    disableDiagnosticRegex,
 } from "./diagnostics";
 export { compareCnfgs } from "./compare";
 export { SepticCnfgFormatter } from "./formatter";
