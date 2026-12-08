@@ -606,6 +606,18 @@ describe("Test regex for disabling diagnostics", () => {
         expect(disableDiagnosticRegex.test("// NQA E102")).to.equal(false);
         expect(disableDiagnosticRegex.test("{# NoQ #}")).to.equal(false);
     });
+    it("Preserves captured codes and whitespace in Jinja comments", () => {
+        expect("{# noqa: W101, W402 \t -#}".match(disableDiagnosticRegex)?.[2])
+            .to.equal(" W101, W402 ");
+        expect("{# noqa: \t#}".match(disableDiagnosticRegex)?.[2]).to.equal(
+            " ",
+        );
+        expect("{# noqa:".match(disableDiagnosticRegex)).to.equal(null);
+    });
+    it("Rejects long malformed Jinja comments without excessive backtracking", () => {
+        const comment = `{# noqa: ${" ".repeat(100_000)}!#}`;
+        expect(disableDiagnosticRegex.test(comment)).to.equal(false);
+    });
 });
 
 describe("Test disabling of diagnostics", () => {

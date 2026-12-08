@@ -53,7 +53,7 @@ export function isPureJinja(str: string) {
 }
 
 export const disableDiagnosticRegex =
-    /\/\/\s+noqa\b(?::([ \w,]*))?|\{#-?\s+noqa\b(?::([ \w,]*))?\s*-?#\}/i;
+    /\/\/\s+noqa\b(?::([ \w,]*))?|\{#-?\s+noqa\b(?::([ \w,]*)(?:[^\S ]\s*)?|\s*)-?#\}/i;
 export const diagnosticCodeRegex = /(E|W)[0-9]{3}/;
 const jinjaRegex = /\{\{[\S\s]*?\}\}|\{%[\S\s]*?%\}/;
 const blockCommentRegex = /^\/\*(\s[\S\s]*\s|\s)\*\/$/;
