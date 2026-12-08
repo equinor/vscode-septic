@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.4.6](https://github.com/equinor/vscode-septic/compare/septic-config-lib-v1.4.5...septic-config-lib-v1.4.6) (2026-12-08)
+
+
+### 🧹 Chores
+
+* **deps:** bump glob from 14.0.7 to 14.0.8 ([#1079](https://github.com/equinor/vscode-septic/issues/1079)) ([e685979](https://github.com/equinor/vscode-septic/commit/e685979f03bd2e1b50076aad045406d6f49fd6f0))
+* **deps:** bump the minor-and-patch group across 1 directory with 8 updates ([#1075](https://github.com/equinor/vscode-septic/issues/1075)) ([774da6a](https://github.com/equinor/vscode-septic/commit/774da6a51ff5901b75cf8c00e54b10d623c83020))
+
+
+### 📚 Documentation
+
+* update Septic documentation for latest ([#1067](https://github.com/equinor/vscode-septic/issues/1067)) ([a867178](https://github.com/equinor/vscode-septic/commit/a86717822b9966b757bf0252f6800d50d1eec4e5))
+* update Septic documentation for v3.13.0 ([#1071](https://github.com/equinor/vscode-septic/issues/1071)) ([518629e](https://github.com/equinor/vscode-septic/commit/518629eb220d7dd91dadde9aa438fb1824979987))
+
+
+### 🐛 Bug Fixes
+
+* configure TypeScript projects for tests ([#1080](https://github.com/equinor/vscode-septic/issues/1080)) ([b35595b](https://github.com/equinor/vscode-septic/commit/b35595bd626e8b2e0b9637efaa432ae942e8218d))
+* support whitespace-controlled noqa comments ([#1077](https://github.com/equinor/vscode-septic/issues/1077)) ([b2aca18](https://github.com/equinor/vscode-septic/commit/b2aca1818d96bf1cf0c4427ee6d181abb6bd4c6b))
+
 ## [1.4.5](https://github.com/equinor/vscode-septic/compare/septic-config-lib-v1.4.4...septic-config-lib-v1.4.5) (2026-11-27)
 
 

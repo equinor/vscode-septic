@@ -1,6 +1,6 @@
 {
   "name": "@equinor/septic-config-lib",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "description": "",
   "engines": {
     "node": ">=24"
