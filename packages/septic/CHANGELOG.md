@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.7](https://github.com/equinor/vscode-septic/compare/septic-config-lib-v1.4.6...septic-config-lib-v1.4.7) (2026-12-08)
+
+
+### 🐛 Bug Fixes
+
+* accept direct assignment to all Xvr types in CalcPvr ([#947](https://github.com/equinor/vscode-septic/issues/947)) ([0614668](https://github.com/equinor/vscode-septic/commit/0614668429eb2c9284a098ab953d72464df7a1e2))
+
 ## [1.4.6](https://github.com/equinor/vscode-septic/compare/septic-config-lib-v1.4.5...septic-config-lib-v1.4.6) (2026-12-08)
 
 
