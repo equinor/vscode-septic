@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.31.7](https://github.com/equinor/vscode-septic/compare/septic-config-v1.31.6...septic-config-v1.31.7) (2026-12-08)
+
+
+### 🐛 Bug Fixes
+
+* prioritize Septic snippet suggestions over AI completion ([#1083](https://github.com/equinor/vscode-septic/issues/1083)) ([bc458ac](https://github.com/equinor/vscode-septic/commit/bc458acfaa1248525bdff6a97ef63da697b4f331))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @equinor/septic-config-lib bumped to 1.4.7
+
 ## [1.31.6](https://github.com/equinor/vscode-septic/compare/septic-config-v1.31.5...septic-config-v1.31.6) (2026-12-08)
 
 
