@@ -31,7 +31,7 @@ All packages can be built by running the following command from in the root:
 pnpm -r build
 ```
 
-[Septic](./packages/septic/) is a dependency for the [VSCode extension](./packages/extension/). A built package setup using workspace and project references is used to manage dependencies between the different packages in the workspace (some info can be found [here](https://monorepo.tools/typescript)).
+[Septic](./packages/septic/) is a dependency for the [VSCode extension](./packages/extension/). A built package setup using workspace and project references is used to manage dependencies between the different packages in the workspace (some info can be found in the [TypeScript monorepo guide](https://monorepo.tools/typescript)).
 
 Before developing the [septic](./packages/septic/) package, run the following command in a seperate termninal to ensure that the latest updates are included when running the extension:
 

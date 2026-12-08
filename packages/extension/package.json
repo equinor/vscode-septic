@@ -17,9 +17,6 @@
   "engines": {
     "vscode": "^1.138.0"
   },
-  "activationEvents": [
-    "onLanguage:septic"
-  ],
   "main": "./dist/extension",
   "contributes": {
     "chatSkills": [
@@ -267,17 +264,20 @@
       "septic": [
         {
           "id": "septic-applications",
-          "name": "Applications"
+          "name": "Applications",
+          "icon": "./images/septic_black_and_white.svg"
         },
         {
           "id": "septic-scg-variables",
-          "name": "Scg/Jinja variables"
+          "name": "Scg/Jinja variables",
+          "icon": "./images/septic_black_and_white.svg"
         }
       ],
       "septic-functions-panel": [
         {
           "id": "septic-functions",
-          "name": "Functions"
+          "name": "Functions",
+          "icon": "./images/septic_black_and_white.svg"
         }
       ]
     },
