@@ -38,3 +38,12 @@ Before developing the [septic](./packages/septic/) package, run the following co
 ```bash
 pnpm dev
 ```
+
+## Releases
+
+Keep Release Please's `node-workspace` releases grouped. The extension bundles
+the local library, so a library release can also bump the extension. One release
+PR carries all pending version bumps, whether for one or both packages; the
+packages still get separate tags and publish jobs. Before merging a grouped
+release PR, check that each version changed in the release manifest also
+changes that package's `package.json` and changelog.

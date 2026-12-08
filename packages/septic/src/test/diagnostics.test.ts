@@ -592,6 +592,11 @@ describe("Test regex for disabling diagnostics", () => {
         );
         expect(disableDiagnosticRegex.test("{# noqa #}")).to.equal(true);
         expect(disableDiagnosticRegex.test("{# noqa: E102 #}")).to.equal(true);
+        expect(disableDiagnosticRegex.test("{#- noqa: E102 #}")).to.equal(true);
+        expect(disableDiagnosticRegex.test("{# noqa: E102 -#}")).to.equal(true);
+        expect(disableDiagnosticRegex.test("{#- noqa: E102 -#}")).to.equal(
+            true,
+        );
         expect(disableDiagnosticRegex.test("{# noqa: E102, E201 #}")).to.equal(
             true,
         );
@@ -601,9 +606,35 @@ describe("Test regex for disabling diagnostics", () => {
         expect(disableDiagnosticRegex.test("// NQA E102")).to.equal(false);
         expect(disableDiagnosticRegex.test("{# NoQ #}")).to.equal(false);
     });
+    it("Preserves captured codes and whitespace in Jinja comments", () => {
+        expect("{# noqa: W101, W402 \t -#}".match(disableDiagnosticRegex)?.[2])
+            .to.equal(" W101, W402 ");
+        expect("{# noqa: \t#}".match(disableDiagnosticRegex)?.[2]).to.equal(
+            " ",
+        );
+        expect("{# noqa:".match(disableDiagnosticRegex)).to.equal(null);
+    });
+    it("Rejects long malformed Jinja comments without excessive backtracking", () => {
+        const comment = `{# noqa: ${" ".repeat(100_000)}!#}`;
+        expect(disableDiagnosticRegex.test(comment)).to.equal(false);
+    });
 });
 
 describe("Test disabling of diagnostics", () => {
+    it("Expect no diagnostics for each Jinja whitespace-control variant", () => {
+        const comments = [
+            "{# noqa: W101, W402 #}",
+            "{#- noqa: W101, W402 #}",
+            "{# noqa: W101, W402 -#}",
+            "{#- noqa: W101, W402 -#}",
+        ];
+
+        for (const comment of comments) {
+            const cnfg = parseSepticForTest(`\n        Mvr: 1234 ${comment}\n`);
+            expect(getDiagnostics(cnfg, cnfg)).to.have.length(0);
+        }
+    });
+
     it("Expect no diagnostics for disabled line using line comment", () => {
         const text = `
         Mvr: 1234 // noqa
