@@ -2,18 +2,17 @@
   Mvr:           MvrName
          Text1=  ""
          Text2=  ""
-          Mode=  STOPPED
-          Auto=  OFF
        PlotMax=  100
        PlotMin=  0
       PlotSpan=  -1
           Nfix=  1
-        MaxChg=  -1
           Unit=  ""
           Meas=  0
+          Mode=  STOPPED
        GrpMask=  0000000000000000000000000000001
        GrpType=  0000000000000000000000000000000
           Span=  10
+        MaxChg=  -1
         HighOn=  1e+10
          LowOn=  -1e+10
   ProcessValue=  0
@@ -30,6 +29,10 @@
 MeasValidation=  OFF
  MeasHighLimit=  1e+10
   MeasLowLimit=  -1e+10
+ MeasMaxChange=  0
+MeasMaxChangeHold=  0
+MeasFreezeTolerance=  0
+MeasFreezeSamples=  10
         LockHL=  OFF
         LockIV=  OFF
         LockLL=  OFF
