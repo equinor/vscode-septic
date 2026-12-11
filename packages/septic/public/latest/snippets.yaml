@@ -660,6 +660,16 @@
   description: OPC Process Plot
   prefix: opcprocplot
 - body:
+  - '  ParquetProc:   ${1:ParquetProcName}'
+  - '         Text1=  ""'
+  - '         Text2=  ""'
+  - '          Mode=  ${2|Playback,BaseCase|}'
+  - '       SkipEvr=  OFF'
+  - '         Nstep=  1'
+  description: "Playback of historian data from a directory of flushed parquet segments\n\
+    \  If configured, the directory is taken from Path, else the id is used."
+  prefix: parquetproc
+- body:
   - '  PriorityTable:  ${1:PriorityTableName}'
   - '           Row=  -1'
   - '           Col=  -1'
@@ -961,6 +971,13 @@
   - MinimizeByHide=  OFF
   - HideCloseButton=  OFF
   - OPCSampleTimeOffset=  0
+  - '          Grpc=  OFF'
+  - HistoryLogging=  OFF
+  - '      GrpcPort=  13013'
+  - '      GrpcAddr=  "127.0.0.1"'
+  - HistoryDataDir=  "data/"
+  - '    FlushDelay=  0'
+  - MaxHistorySegments=  10
   - '  StepInterval=  0'
   - '       AutoRun=  0'
   - ShowUpdateCounter=  ON
@@ -973,6 +990,7 @@
   - '   AlgLogLevel=  OFF'
   - MaxLogFileSizeMB=  200
   - '   MaxLogFiles=  5'
+  - '  SaveDefaults=  ON'
   description: Description of system object
   prefix: system
 - body:
