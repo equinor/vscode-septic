@@ -304,7 +304,9 @@
     - value
     arity: '1'
   - name: gain
-    description: Optional gain applied to the source predictions, default 1
+    description: "Optional gain applied to the source predictions, default 1. May\
+      \ be negative;\n                    0 clears the prediction schedule instead\
+      \ of copying."
     direction: in
     datatype:
     - value
@@ -315,7 +317,8 @@
     datatype:
     - value
     arity: '1'
-  retr: The resulting current setpoint value when applied, 0 otherwise
+  retr: The resulting current setpoint value when applied with a non-zero gain, 0
+    otherwise
   detailedDescription: "When apply == 1, copies the predicted future values of the\
     \ source Xvr into the\n  setpoint prediction schedule of a Cvr, scaled by gain\
     \ and shifted by offset, and updates the\n  Cvr current setpoint the same way.\
@@ -324,8 +327,11 @@
     \ or a Cvr (read with cget()); that accessor is the only difference between the\
     \ two.\n\n  When apply == 0 the calc is a no-op and leaves the Cvr setpoint and\
     \ its prediction schedule\n  untouched. Any other apply value yields BAD. A small\
-    \ tolerance is applied when comparing\n  apply to 0 and 1.\n\n  Not supported\
-    \ for SMPC applications (sp_pred is only consumed by MPC / NMPC)."
+    \ tolerance is applied when comparing\n  apply to 0 and 1.\n\n  When apply ==\
+    \ 1 and gain is 0 (within the same tolerance), the Cvr prediction schedule is\n\
+    \  cleared and the Cvr setpoint is left untouched, regardless of offset. Negative\
+    \ gains are\n  allowed.\n\n  Not supported for SMPC applications (sp_pred is only\
+    \ consumed by MPC / NMPC)."
   quality: "GOOD if all arguments resolve correctly, apply is 0 or 1 and gain/offset\
     \ are finite,\n           otherwise BAD"
 - name: copypredtodv
@@ -395,7 +401,7 @@
   retr: "Active control spec.: -1: CV not active, 0: ssval not equal to any of SetPnt,\
     \ High, Low,\n  1: ssval = SetPnt, 2: ssval = Low, 3: ssval = High"
   detailedDescription: Computes the currently active control spec
-  quality: GOOD
+  quality: GOOD if cvr is a Cvr, otherwise BAD
 - name: cvhighdevavg
   signature: cvhighdevavg(cvr, nsamp)
   parameters:
@@ -512,7 +518,7 @@
   detailedDescription: "Gets the open loop prediction point n sample ahead. If n<1,\
     \ current value (n=0, nomval + bias) is given, if\n  n>last evaluation point,\
     \ then prediction at last evaluation (end value) is given"
-  quality: GOOD
+  quality: GOOD if cvr is a Cvr with evaluation points, otherwise BAD
 - name: cvpo
   signature: cvpo(cvr)
   parameters:
@@ -524,7 +530,7 @@
     arity: '1'
   retr: 'Most future prediction point: Cvr.OptPred(last evaluation point)'
   detailedDescription: Gets the most future prediction point (last point in the prediction)
-  quality: GOOD
+  quality: GOOD if cvr is a Cvr with evaluation points, otherwise BAD
 - name: cvpred
   signature: cvpred(cvr, n)
   parameters:
@@ -544,7 +550,7 @@
   detailedDescription: "Gets the future prediction point n sample ahead. If n<1, prediction\
     \ 1 step forward is given, if n>last\n  evaluation point, then prediction at last\
     \ evaluation (end value) is given"
-  quality: GOOD
+  quality: GOOD if cvr is a Cvr with evaluation points and n is GOOD, otherwise BAD
 - name: cvpredsetpnt
   signature: cvpredsetpnt(cvr, n)
   parameters:
@@ -1448,7 +1454,7 @@
     arity: '1'
   retr: 'Base value: Xvr.Base'
   detailedDescription: Get base value for given xvr
-  quality: GOOD
+  quality: GOOD if xvr exists and has Base values, otherwise BAD
 - name: getbias
   signature: getbias(cvr)
   parameters:
@@ -1460,7 +1466,7 @@
     arity: '1'
   retr: 'Current bias value: Cvr.Bias'
   detailedDescription: Get current bias value for given cvr
-  quality: GOOD
+  quality: GOOD if cvr is a Cvr, otherwise BAD
 - name: getcurval
   signature: getcurval(cvr)
   parameters:
@@ -1579,6 +1585,21 @@
   retr: 'Lagrange Multiplier value: Xvr.LagrangeMultiplier'
   detailedDescription: Get Lagrange value Multiplierfor given mvr/cvr
   quality: GOOD
+- name: getlimitstat
+  signature: getlimitstat(mvr)
+  parameters:
+  - name: mvr
+    description: Mvr
+    direction: in
+    datatype:
+    - mvr
+    arity: '1'
+  retr: "Limitation status: 0: Not limited, 1: MaxUp, 2: Windup high, 3: High limit,\
+    \ -1: MaxDn, -2: Windup low,\n  -3: Low limit"
+  detailedDescription: "Get Mvr.LimitStat, the limitation status of the last computed\
+    \ move. Reset to 0 at the start of each\n  controller execution and set after\
+    \ the optimization"
+  quality: GOOD if valid mvr otherwise BAD
 - name: getmeasfreezesamples
   signature: getmeasfreezesamples(xvr)
   parameters:
@@ -1719,7 +1740,7 @@
   retr: 'Steady state value for Xvr: Xvr.SSval'
   detailedDescription: "Get the calculated MPC steady state for given Xvr. Value reflects\
     \ correct value at current sample only when\n  Xvr.FinalStatus >= ADVISORY"
-  quality: GOOD
+  quality: GOOD if xvr is Mvr or Cvr, otherwise BAD
 - name: getuseraccess
   signature: getuseraccess(evr)
   parameters:
@@ -1777,7 +1798,7 @@
   retr: Resulting Mode
   detailedDescription: Sets the desired mode for Cvr.High. If MODE is not exactly
     0 or 1, no action is performed
-  quality: GOOD if valid xvr and value otherwise BAD
+  quality: GOOD if valid cvr and mode otherwise BAD
 - name: hliq
   signature: hliq(temp, density, wk)
   parameters:
@@ -2132,10 +2153,17 @@
   detailedDescription: Computes the natural logarithm of x
   quality: quality(x) if x>0 else bad
 - name: lockHL
-  signature: lockHL(MVRCVRTAG,OnOff)
+  signature: lockHL(xvr, lock)
   parameters:
-  - name: OnOff
-    description: '- Lock value. 0 to unlock, all others lock'
+  - name: xvr
+    description: Xvr to lock
+    direction: in
+    datatype:
+    - mvr
+    - cvr
+    arity: '1'
+  - name: lock
+    description: Lock value. 0 to unlock, all others lock
     direction: in
     datatype:
     - value
@@ -2146,7 +2174,7 @@
     \ not be able to change the value from RUI. The locked value\n  will have indication\
     \ in MPC table and other GUI elements. Intended for Mvr and CVR, lock High Limit\
     \ from Operator\n  changes<br>"
-  quality: GOOD if valid xvr, BAD if MVRCVR tag is invalid
+  quality: GOOD if valid xvr and lock, otherwise BAD
 - name: lockIV
   signature: lockIV(mvr, lock)
   parameters:
@@ -2167,7 +2195,7 @@
     \ have a fixed value set by the engineer, or set by calculation\n  When the limit\
     \ is locked, the Operator will not be able to change the value from RUI. The locked\
     \ value\n  will have indication in MPC table and other GUI elements."
-  quality: GOOD if valid xvr
+  quality: GOOD if valid mvr and lock, otherwise BAD
 - name: lockLL
   signature: lockLL(xvr, lock)
   parameters:
@@ -2190,7 +2218,7 @@
     \  When the limit is locked, the Operator will not be able to change the value\
     \ from RUI. The locked value\n  will have indication in MPC table and other GUI\
     \ elements."
-  quality: GOOD if valid xvr
+  quality: GOOD if valid xvr and lock, otherwise BAD
 - name: lockSP
   signature: lockSP(cvr, lock)
   parameters:
@@ -2211,7 +2239,7 @@
     \ have a fixed value set by the engineer, or set by calculation\n  When the limit\
     \ is locked, the Operator will not be able to change the value from RUI. The locked\
     \ value\n  will have indication in MPC table and other GUI elements."
-  quality: GOOD if valid xvr
+  quality: GOOD if valid cvr and lock, otherwise BAD
 - name: log10
   signature: log10(x)
   parameters:
@@ -2242,7 +2270,7 @@
   retr: Resulting Mode
   detailedDescription: Sets the desired mode for Cvr.Low. If MODE is not exactly 0
     or 1, no action is performed
-  quality: GOOD if valid xvr and value otherwise BAD
+  quality: GOOD if valid cvr and mode otherwise BAD
 - name: lpopt
   signature: lpopt(ncv,nmv,CVRTAG1,....,CVRTAGncv,MVRTAG1,....,MVRTAGnmv,OBJFCOEFF_MVR1,...,OBJFCOEFF_MVRnmv)
   parameters:
@@ -3058,7 +3086,7 @@
     \ a variable has non-relevat value if (e.g. out of operation), its desired to\
     \ 'remove'\n  this Xvr as basis for Span-scaling. This can be done by setting\
     \ PlotSpan to -1 when out of operation, and normal\n  PlotSpan value when in operation"
-  quality: BAD if XVR tag is invalid, else GOOD
+  quality: GOOD if valid xvr and spanvalue, otherwise BAD
 - name: setappldesmode
   signature: setappldesmode(applID, mode)
   parameters:
@@ -3208,7 +3236,7 @@
     \ on/off intent continues to propagate."
   quality: GOOD only if ALL arguments are GOOD and valid cvr, otherwise BAD
 - name: setdeas
-  signature: setdeas(xvr, value, state)
+  signature: setdeas(xvr, value, state?)
   parameters:
   - name: xvr
     description: Dvr or Mvr
@@ -3224,11 +3252,11 @@
     - value
     arity: '1'
   - name: state
-    description: Desired state (1/0 for GOOD/BAD)
+    description: Desired state (1/0 for GOOD/BAD). BAD if not specified
     direction: in
     datatype:
     - value
-    arity: '1'
+    arity: '?'
   retr: Set value
   detailedDescription: Set deas for dvr or mvr
   quality: state if valid dvr/mvr otherwise BAD
@@ -3503,7 +3531,6 @@
     description: Xvr
     direction: in
     datatype:
-    - mvr
     - cvr
     arity: '1'
   - name: value
@@ -3650,7 +3677,6 @@
     description: Xvr
     direction: in
     datatype:
-    - mvr
     - cvr
     arity: '1'
   - name: value
@@ -4318,7 +4344,8 @@
   retr: 'Measurement of Xvr with Quality GOOD if FinalStatus == TRACKING: Xvr.Meas'
   detailedDescription: Checks if the final status for xvr is TRACKING. Intended for
     Mvr/Cvr/Dvr
-  quality: GOOD if Xvr.FinalStatus == TRACKING
+  quality: GOOD if xvr is Mvr, Cvr or Dvr and Xvr.FinalStatus == TRACKING, otherwise
+    BAD
 - name: viscmix
   signature: viscmix(ns, vol1, qual1, ..., volN, qualN)
   parameters:

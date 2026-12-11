@@ -6195,6 +6195,96 @@
     noCnfg: false
     nosnippet: false
     tags: []
+- name: ParquetProc
+  description: "Playback of historian data from a directory of flushed parquet segments\n\
+    \  If configured, the directory is taken from Path, else the id is used."
+  parents:
+  - System
+  attributes:
+  - name: Text1
+    description: Text1
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '""'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Text2
+    description: Text2
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '""'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Path
+    description: Directory holding the historian segment directories, absolute or
+      relative
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '""'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: true
+    tags: []
+  - name: Mode
+    description: Playback or comparison of the current run against the recording
+    dataType: enum
+    list: false
+    enums:
+    - BaseCase
+    - Playback
+    default:
+    - Playback
+    postfix: []
+    snippet: ${2|Playback,BaseCase|}
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: SkipEvr
+    description: Skip all Evrs in playback
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'OFF'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Nstep
+    description: Steps per recorded iteration. For recordings with sampling time larger
+      than Nsecs
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '1'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
 - name: PriorityTable
   description: Table of priority levels for cvrs and mvrs
   parents:
@@ -9504,6 +9594,102 @@
     noCnfg: false
     nosnippet: false
     tags: []
+  - name: Grpc
+    description: Enable the gRPC server
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'OFF'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: HistoryLogging
+    description: Enable Parquet history logging
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'OFF'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: GrpcPort
+    description: Port used by the gRPC server
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '13013'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: GrpcAddr
+    description: Bind address for the gRPC server
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '"127.0.0.1"'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: HistoryDataDir
+    description: Directory for Parquet history logs
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '"data/"'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: FlushDelay
+    description: Iterations to wait after the keyframe following a history segment
+      cap before flushing to Parquet
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MaxHistorySegments
+    description: Maximum number of history segments to keep before pruning the oldest
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '10'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
   - name: Nxupd
     description: Refresh rate of X window
     dataType: int
@@ -9715,6 +9901,22 @@
     enums: []
     default:
     - '5'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: SaveDefaults
+    description: "Save parameters that have their default value when saving the config.\
+      \ OFF reduces the size of\n  saved configs"
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'ON'
     postfix: []
     snippet: ''
     calc: false
