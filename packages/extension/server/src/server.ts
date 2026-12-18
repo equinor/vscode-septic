@@ -18,6 +18,8 @@ import {
     Location,
     DidChangeWatchedFilesNotification,
     CompletionParams,
+    Diagnostic,
+    DiagnosticSeverity,
 } from "vscode-languageserver/node";
 
 import { TextDocument } from "vscode-languageserver-textdocument";
@@ -38,9 +40,13 @@ import {
     SepticCnfg,
     compareCnfgs,
     removeDefaultLines,
+    scgConfigFromYAML,
+    SepticDiagnosticCode,
 } from "@equinor/septic-config-lib";
 import { getIgnorePatterns, getIgnoredCodes } from "./ignorePath";
 import { ContextManager } from "./contextManager";
+import { findLayoutFileIssues, findSourceFileIssues } from "./util/caseCheck";
+import { DiagnosticPublicationTracker } from "./util/diagnosticPublication";
 
 // Create a connection for the server, using Node's IPC as a transport.
 // Also include all preview / proposed LSP features.
@@ -62,6 +68,28 @@ const langService: ILanguageService = createLanguageService(
     documentProvider,
 );
 
+const diagnosticPublications = new DiagnosticPublicationTracker();
+
+function sendDiagnosticsIfCurrent(
+    uri: string,
+    publication: symbol,
+    diagnostics: Diagnostic[],
+    contextPublication?: { uri: string; token: symbol },
+): void {
+    if (
+        !diagnosticPublications.isCurrent(uri, publication) ||
+        (contextPublication &&
+            !diagnosticPublications.isCurrent(
+                contextPublication.uri,
+                contextPublication.token,
+            ))
+    ) {
+        return;
+    }
+    connection.sendDiagnostics({ uri, diagnostics });
+    diagnosticPublications.finish(uri, publication);
+}
+
 const scgContextManager = new ScgContextManager(
     documentProvider,
     langService.cnfgProvider,
@@ -78,33 +106,176 @@ let hasWorkspaceFolderCapability = false;
 
 async function publishDiagnosticsScgContext(
     context: ScgContext,
+    initialPublication?: { uri: string; token: symbol },
 ): Promise<void> {
+    const yamlUri = context.filePath;
+    diagnosticPublications.registerContext(yamlUri, context.files);
+    const publications = new Map<string, symbol>();
+    for (const uri of context.files) {
+        publications.set(
+            uri,
+            initialPublication?.uri === uri
+                ? initialPublication.token
+                : diagnosticPublications.begin(uri),
+        );
+    }
+    const yamlPublication =
+        initialPublication?.uri === yamlUri
+            ? initialPublication.token
+            : diagnosticPublications.begin(yamlUri);
+    if (
+        initialPublication &&
+        !publications.has(initialPublication.uri) &&
+        initialPublication.uri !== yamlUri
+    ) {
+        diagnosticPublications.finish(
+            initialPublication.uri,
+            initialPublication.token,
+        );
+    }
+
     await context.load();
     const ignorePatterns = await getIgnorePatterns(connection, settingsManager);
-    await context.updateObjectParents();
     const diagnosticsPromises = context.files.map(async (uri) => {
-        const codes = getIgnoredCodes(uri, ignorePatterns);
-        if (codes !== undefined && codes.length == 0) {
-            connection.sendDiagnostics({ uri: uri, diagnostics: [] });
+        const publication = publications.get(uri);
+        if (!publication) {
             return;
         }
-        let diagnostics = await langService.provideDiagnostics(uri, context);
+        const codes = getIgnoredCodes(uri, ignorePatterns);
+        if (codes !== undefined && codes.length == 0) {
+            sendDiagnosticsIfCurrent(uri, publication, [], {
+                uri: yamlUri,
+                token: yamlPublication,
+            });
+            return;
+        }
+        let diagnostics = await langService.provideDiagnostics(
+            uri,
+            context,
+            true,
+        );
         if (codes) {
             diagnostics = diagnostics.filter(
                 (diag) => diag.code && !codes.includes(diag.code as string),
             );
         }
-        connection.sendDiagnostics({ uri: uri, diagnostics: diagnostics });
+        sendDiagnosticsIfCurrent(uri, publication, diagnostics, {
+            uri: yamlUri,
+            token: yamlPublication,
+        });
     });
 
     await Promise.all(diagnosticsPromises);
+
+    await publishCaseDiscrepancyDiagnostics(context, yamlPublication);
+    diagnosticPublications.finish(yamlUri, yamlPublication);
 }
 
-async function publishDiagnosticsCnfg(cnfg: SepticCnfg): Promise<void> {
+async function publishCaseDiscrepancyDiagnostics(
+    context: ScgContext,
+    publication: symbol,
+): Promise<void> {
+    const yamlUri = context.filePath;
+    if (!diagnosticPublications.isCurrent(yamlUri, publication)) {
+        return;
+    }
+    const ignorePatterns = await getIgnorePatterns(connection, settingsManager);
+    const codes = getIgnoredCodes(yamlUri, ignorePatterns);
+    if (codes !== undefined && codes.length === 0) {
+        return;
+    }
+
+    const doc = await documentProvider.getDocument(yamlUri);
+    if (!doc) {
+        return;
+    }
+
+    const text = doc.getText();
+    let scgConfig;
+    try {
+        scgConfig = scgConfigFromYAML(text);
+    } catch {
+        return;
+    }
+    const templatepath = scgConfig.templatepath;
+
+    const templateDirUri = yamlUri.startsWith("file:")
+        ? new URL(templatepath + "/", new URL(".", new URL(yamlUri))).href
+        : path.join(path.dirname(yamlUri), templatepath);
+
+    const dirEntries = await connection
+        .sendRequest(protocol.fsReadDir, {
+            uri: templateDirUri,
+        })
+        .catch(() => []);
+
+    const layoutNames = scgConfig.layout.map((layout) => layout.name);
+    const sourcePaths = (scgConfig.sources ?? []).flatMap(({ filename }) =>
+        Array.isArray(filename) ? filename : [filename],
+    );
+    const sourceDirEntries = new Map<string, string[]>();
+    for (const sourcePath of sourcePaths) {
+        const sourceDir = path.posix.dirname(sourcePath.replace(/\\/g, "/"));
+        const sourceDirUri = yamlUri.startsWith("file:")
+            ? new URL(
+                  sourceDir === "." ? "./" : `${sourceDir}/`,
+                  new URL(".", new URL(yamlUri)),
+              ).href
+            : path.resolve(path.dirname(yamlUri), path.dirname(sourcePath));
+        try {
+            sourceDirEntries.set(
+                sourcePath,
+                await connection.sendRequest(protocol.fsReadDir, {
+                    uri: sourceDirUri,
+                }),
+            );
+        } catch {
+            sourceDirEntries.set(sourcePath, []);
+        }
+    }
+
+    const discrepancies = [
+        ...findLayoutFileIssues(layoutNames, dirEntries, text),
+        ...findSourceFileIssues(sourcePaths, sourceDirEntries, text),
+    ];
+
+    let diagnostics: Diagnostic[] = discrepancies.map((d) => ({
+        severity:
+            d.kind === "missing"
+                ? DiagnosticSeverity.Error
+                : DiagnosticSeverity.Warning,
+        range: {
+            start: doc.positionAt(d.offset),
+            end: doc.positionAt(d.offset + d.fileName.length),
+        },
+        message:
+            d.kind === "missing"
+                ? `File '${d.fileName}' does not exist.`
+                : `Case discrepancy in file path: '${d.fileName}' does not match actual file '${d.actualName}'. This will fail on case-sensitive file systems (Linux).`,
+        code:
+            d.kind === "missing"
+                ? SepticDiagnosticCode.missingFilePath
+                : SepticDiagnosticCode.caseDiscrepancyPath,
+        source: "septic",
+    }));
+
+    if (codes) {
+        diagnostics = diagnostics.filter(
+            (diag) => diag.code && !codes.includes(diag.code as string),
+        );
+    }
+
+    sendDiagnosticsIfCurrent(yamlUri, publication, diagnostics);
+}
+
+async function publishDiagnosticsCnfg(
+    cnfg: SepticCnfg,
+    publication = diagnosticPublications.begin(cnfg.uri),
+): Promise<void> {
     const ignorePatterns = await getIgnorePatterns(connection, settingsManager);
     const codes = getIgnoredCodes(cnfg.uri, ignorePatterns);
     if (codes !== undefined && codes.length == 0) {
-        connection.sendDiagnostics({ uri: cnfg.uri, diagnostics: [] });
+        sendDiagnosticsIfCurrent(cnfg.uri, publication, []);
         return;
     }
     await cnfg.updateObjectParents();
@@ -114,36 +285,41 @@ async function publishDiagnosticsCnfg(cnfg: SepticCnfg): Promise<void> {
             (diag) => diag.code && !codes.includes(diag.code as string),
         );
     }
-    connection.sendDiagnostics({ uri: cnfg.uri, diagnostics: diagnostics });
+    sendDiagnosticsIfCurrent(cnfg.uri, publication, diagnostics);
 }
 
 async function publishDiagnostics(uri: string) {
+    const publication = diagnosticPublications.begin(uri);
     const context: SepticContext | undefined =
         await contextManager.getContext(uri);
     if (!context) {
+        diagnosticPublications.finish(uri, publication);
+        return;
+    }
+    if (!diagnosticPublications.isCurrent(uri, publication)) {
         return;
     }
     if (context instanceof ScgContext) {
-        publishDiagnosticsScgContext(context);
+        publishDiagnosticsScgContext(context, { uri, token: publication });
         return;
     }
-    publishDiagnosticsCnfg(context as SepticCnfg);
+    publishDiagnosticsCnfg(context as SepticCnfg, publication);
 }
 
 async function updateAllDiagnostics() {
     for (const context of await contextManager.getAllContexts()) {
-        if (context instanceof ScgContext) {
-            publishDiagnosticsScgContext(context);
-        } else {
-            publishDiagnosticsCnfg(context as SepticCnfg);
-        }
+        const uri =
+            context instanceof ScgContext
+                ? context.filePath
+                : (context as SepticCnfg).uri;
+        publishDiagnostics(uri);
     }
 }
 
 async function updateDiagnosticsAllStandaloneCnfgs() {
     for (const context of await contextManager.getAllContexts()) {
         if (context instanceof SepticCnfg) {
-            publishDiagnosticsCnfg(context);
+            publishDiagnostics(context.uri);
         }
     }
 }
@@ -221,7 +397,7 @@ connection.onRequest(protocol.documentation, async () => {
     };
 });
 
-connection.onRequest(protocol.variables, async (param) => {
+connection.onRequest(protocol.variables.method, async (param) => {
     let context: SepticContext | undefined = await scgContextManager.getContext(
         param.uri,
     );
@@ -365,27 +541,40 @@ connection.onInitialized(async () => {
     }
 });
 
-let eventBuffer: string[] = [];
+let eventBuffer = new Set<string>();
 
-documentProvider.onDidChangeDoc(async (uri) => {
-    eventBuffer.push(uri);
+documentProvider.onDidChangeDoc((uri) => {
+    diagnosticPublications.invalidate(uri);
+    eventBuffer.add(uri);
 });
 
 setInterval(async () => {
-    if (eventBuffer.length > 0) {
-        const uri = eventBuffer.pop();
-        eventBuffer = [];
-        publishDiagnostics(uri!);
+    const pending = eventBuffer;
+    eventBuffer = new Set<string>();
+    const contexts = new Set<string>();
+    for (const uri of pending) {
+        const contextUris = scgContextManager
+            .getContexts(uri)
+            .map((context) => context.filePath);
+        for (const contextUri of contextUris.length ? contextUris : [uri]) {
+            if (!contexts.has(contextUri)) {
+                contexts.add(contextUri);
+                publishDiagnostics(contextUri);
+            }
+        }
     }
 }, 200);
 
 documentProvider.onDidCreateDoc(async (uri) => {
+    diagnosticPublications.invalidate(uri);
     publishDiagnostics(uri);
 });
 
 documentProvider.onDidDeleteDoc(async (uri) => {
+    diagnosticPublications.invalidate(uri);
     if (path.extname(uri) === ".cnfg") {
         connection.sendDiagnostics({ uri: uri, diagnostics: [] });
+        eventBuffer.add(uri);
     }
 });
 

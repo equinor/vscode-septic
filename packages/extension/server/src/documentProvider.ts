@@ -27,7 +27,6 @@ class Document implements TextDocument {
     private onDiskDoc?: TextDocument;
 
     readonly uri: string;
-    readonly version: number = 0;
 
     constructor(uri: string, init: { inMemoryDoc: TextDocument });
     constructor(uri: string, init: { onDiskDoc: TextDocument });
@@ -50,6 +49,30 @@ class Document implements TextDocument {
 
         if (this.onDiskDoc) {
             return this.onDiskDoc.getText(range);
+        }
+
+        throw new Error("Document has been closed");
+    }
+
+    getLineRange(line: number): Range {
+        if (this.inMemoryDoc) {
+            return this.inMemoryDoc.getLineRange(line);
+        }
+
+        if (this.onDiskDoc) {
+            return this.onDiskDoc.getLineRange(line);
+        }
+
+        throw new Error("Document has been closed");
+    }
+
+    getEOLCharacters(line: number): string {
+        if (this.inMemoryDoc) {
+            return this.inMemoryDoc.getEOLCharacters(line);
+        }
+
+        if (this.onDiskDoc) {
+            return this.onDiskDoc.getEOLCharacters(line);
         }
 
         throw new Error("Document has been closed");
@@ -107,6 +130,10 @@ class Document implements TextDocument {
         throw new Error("Document has been closed");
     }
 
+    get version(): number {
+        return this.inMemoryDoc?.version ?? this.onDiskDoc?.version ?? 0;
+    }
+
     get languageId(): string {
         if (this.inMemoryDoc) {
             return this.inMemoryDoc.languageId;
@@ -120,6 +147,7 @@ class Document implements TextDocument {
 
 export class DocumentProvider {
     private readonly cache = new ResourceMap<Document>();
+    private readonly diskRevisions = new ResourceMap<number>();
     private readonly documents: TextDocuments<TextDocument>;
     private readonly connection: Connection;
     private decoderUTF8 = new TextDecoder("utf-8");
@@ -174,8 +202,23 @@ export class DocumentProvider {
 
             doc.setInMemoryDoc(undefined);
             if (doc.isDetached()) {
+                const revision = this.bumpDiskRevision(doc.uri);
                 this.cache.delete(doc.uri);
                 this._onDidDeleteDoc.fire(doc.uri);
+
+                void this.openDocumentFromFs(doc.uri).then((loaded) => {
+                    const current = this.cache.get(doc.uri);
+                    if (
+                        loaded &&
+                        loaded === current &&
+                        !current.hasInMemoryDoc() &&
+                        this.diskRevisions.get(doc.uri) === revision
+                    ) {
+                        this._onDidCreateDoc.fire(doc.uri);
+                    }
+                });
+            } else {
+                this._onDidChangeDoc.fire(doc.uri);
             }
         });
 
@@ -200,6 +243,7 @@ export class DocumentProvider {
                 if (!this.isRelevantFile(change.uri)) {
                     continue;
                 }
+                this.bumpDiskRevision(change.uri);
                 switch (change.type) {
                     case FileChangeType.Created: {
                         const doc = this.cache.get(change.uri);
@@ -264,6 +308,7 @@ export class DocumentProvider {
     private async openDocumentFromFs(
         uri: string,
     ): Promise<Document | undefined> {
+        const revision = this.diskRevisions.get(uri);
         try {
             const encodedContent = await this.connection.sendRequest(
                 protocol.fsReadFile,
@@ -280,9 +325,16 @@ export class DocumentProvider {
             } else {
                 content = this.decoderWindows1252.decode(bytes);
             }
-            const doc = new Document(uri, {
-                onDiskDoc: TextDocument.create(uri, "septic", 0, content),
-            });
+            if (this.diskRevisions.get(uri) !== revision) {
+                return this.cache.get(uri);
+            }
+            const onDiskDoc = TextDocument.create(uri, "septic", 0, content);
+            const existing = this.cache.get(uri);
+            if (existing) {
+                existing.setOnDiskDoc(onDiskDoc);
+                return existing;
+            }
+            const doc = new Document(uri, { onDiskDoc });
             this.cache.set(uri, doc);
             return doc;
         } catch {
@@ -294,4 +346,11 @@ export class DocumentProvider {
     private isRelevantFile(uri: string): boolean {
         return path.extname(uri) === ".cnfg" || path.extname(uri) === ".yaml";
     }
+
+    private bumpDiskRevision(uri: string): number {
+        const revision = (this.diskRevisions.get(uri) ?? 0) + 1;
+        this.diskRevisions.set(uri, revision);
+        return revision;
+    }
 }
+

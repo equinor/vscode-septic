@@ -1,5 +1,169 @@
 # Changelog
 
+## [1.31.7](https://github.com/equinor/vscode-septic/compare/septic-config-v1.31.6...septic-config-v1.31.7) (2026-12-08)
+
+
+### 🐛 Bug Fixes
+
+* prioritize Septic snippet suggestions over AI completion ([#1083](https://github.com/equinor/vscode-septic/issues/1083)) ([bc458ac](https://github.com/equinor/vscode-septic/commit/bc458acfaa1248525bdff6a97ef63da697b4f331))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @equinor/septic-config-lib bumped to 1.4.7
+
+## [1.31.6](https://github.com/equinor/vscode-septic/compare/septic-config-v1.31.5...septic-config-v1.31.6) (2026-12-08)
+
+
+### 🧹 Chores
+
+* **deps:** bump the minor-and-patch group across 1 directory with 8 updates ([#1075](https://github.com/equinor/vscode-septic/issues/1075)) ([774da6a](https://github.com/equinor/vscode-septic/commit/774da6a51ff5901b75cf8c00e54b10d623c83020))
+* resolve VS Code manifest and doc warnings ([#1081](https://github.com/equinor/vscode-septic/issues/1081)) ([708e2b1](https://github.com/equinor/vscode-septic/commit/708e2b1008891f10af8c3edd1cd2bd2c93a14ed3))
+
+
+### 📚 Documentation
+
+* update Septic documentation for latest ([#1067](https://github.com/equinor/vscode-septic/issues/1067)) ([a867178](https://github.com/equinor/vscode-septic/commit/a86717822b9966b757bf0252f6800d50d1eec4e5))
+* update Septic documentation for v3.13.0 ([#1071](https://github.com/equinor/vscode-septic/issues/1071)) ([518629e](https://github.com/equinor/vscode-septic/commit/518629eb220d7dd91dadde9aa438fb1824979987))
+
+
+### 🐛 Bug Fixes
+
+* configure TypeScript projects for tests ([#1080](https://github.com/equinor/vscode-septic/issues/1080)) ([b35595b](https://github.com/equinor/vscode-septic/commit/b35595bd626e8b2e0b9637efaa432ae942e8218d))
+* support whitespace-controlled noqa comments ([#1077](https://github.com/equinor/vscode-septic/issues/1077)) ([b2aca18](https://github.com/equinor/vscode-septic/commit/b2aca1818d96bf1cf0c4427ee6d181abb6bd4c6b))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @equinor/septic-config-lib bumped to 1.4.6
+
+## [1.31.5](https://github.com/equinor/vscode-septic/compare/septic-config-v1.31.4...septic-config-v1.31.5) (2026-11-27)
+
+
+### 🐛 Bug Fixes
+
+* keep diagnostics consistent during edits ([#1062](https://github.com/equinor/vscode-septic/issues/1062)) ([bef0cc5](https://github.com/equinor/vscode-septic/commit/bef0cc55ab1d93b57b6180f5062d9dc5091e4d57))
+* keep diagnostics current during concurrent updates ([#1066](https://github.com/equinor/vscode-septic/issues/1066)) ([5363c02](https://github.com/equinor/vscode-septic/commit/5363c02576050c5e586053dee274a64a6e58da7d))
+* retain diagnostics updates for all edited files ([#1059](https://github.com/equinor/vscode-septic/issues/1059)) ([fe91dfc](https://github.com/equinor/vscode-septic/commit/fe91dfcd1c90dd6cb1fe6e07fe129649158cf0a7))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @equinor/septic-config-lib bumped to 1.4.5
+
+## [1.31.4](https://github.com/equinor/vscode-septic/compare/septic-config-v1.31.3...septic-config-v1.31.4) (2026-11-24)
+
+
+### 📚 Documentation
+
+* update Septic documentation for latest ([#1054](https://github.com/equinor/vscode-septic/issues/1054)) ([863c149](https://github.com/equinor/vscode-septic/commit/863c14957a973571a345e649bdb1e171e12a5091))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @equinor/septic-config-lib bumped to 1.4.4
+
+## [1.31.3](https://github.com/equinor/vscode-septic/compare/septic-config-v1.31.2...septic-config-v1.31.3) (2026-11-19)
+
+
+### 🧹 Chores
+
+* **deps:** bump vscode-languageclient from 10.1.2 to 11.0.0 ([#1029](https://github.com/equinor/vscode-septic/issues/1029)) ([8b0573d](https://github.com/equinor/vscode-septic/commit/8b0573d115b6f73c4ea84322f0a63ee1aa39d646))
+* **deps:** bump vscode-languageserver from 10.1.2 to 11.0.0 ([#1030](https://github.com/equinor/vscode-septic/issues/1030)) ([3815ffb](https://github.com/equinor/vscode-septic/commit/3815ffb336f2d0de787ecdb07dde97dd98d106f8))
+
+## [1.31.2](https://github.com/equinor/vscode-septic/compare/septic-config-v1.31.1...septic-config-v1.31.2) (2026-11-19)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @equinor/septic-config-lib bumped to 1.4.3
+
+## [1.31.1](https://github.com/equinor/vscode-septic/compare/septic-config-v1.31.0...septic-config-v1.31.1) (2026-11-17)
+
+
+### 🧹 Chores
+
+* **deps:** bump the minor-and-patch group across 1 directory with 7 updates ([#1020](https://github.com/equinor/vscode-septic/issues/1020)) ([ed0496e](https://github.com/equinor/vscode-septic/commit/ed0496e827cf063f2e1f2b27faf50e3e81fad134))
+* **deps:** bump vscode-languageserver-textdocument from 1.0.15 to 1.0.16 ([#1021](https://github.com/equinor/vscode-septic/issues/1021)) ([fcbea3e](https://github.com/equinor/vscode-septic/commit/fcbea3e113fde5abf964af4dcf9e018db5d873f0))
+
+
+### 👷 CI/CD
+
+* fix release issues ([#1013](https://github.com/equinor/vscode-septic/issues/1013)) ([7253976](https://github.com/equinor/vscode-septic/commit/7253976ff8aef0995721013a99c6800aa15d801f))
+
+
+### 📚 Documentation
+
+* update Septic documentation for latest ([#1018](https://github.com/equinor/vscode-septic/issues/1018)) ([663ee94](https://github.com/equinor/vscode-septic/commit/663ee947ba81de3ef9608e7037c5edc7c2372dc3))
+* update Septic documentation for v3.12.1 ([#1032](https://github.com/equinor/vscode-septic/issues/1032)) ([28872a4](https://github.com/equinor/vscode-septic/commit/28872a412303886e7d0f9547e4df06d9bb70481c))
+
+## [1.31.0](https://github.com/equinor/vscode-septic/compare/septic-config-v1.30.2...septic-config-v1.31.0) (2026-10-16)
+
+
+### 📦 Build system
+
+* bump node requirements to &gt;=24 ([#1006](https://github.com/equinor/vscode-septic/issues/1006)) ([49278c4](https://github.com/equinor/vscode-septic/commit/49278c48b8a1138792f7c2c97cb6e4f96bd28f71))
+* clean up vscode engine and types usage ([#1005](https://github.com/equinor/vscode-septic/issues/1005)) ([ffafa07](https://github.com/equinor/vscode-septic/commit/ffafa0796bf3572d0bf75157d08470deff23db23))
+
+
+### 🧹 Chores
+
+* **deps-dev:** bump @eslint/js from 9.39.4 to 10.0.1 ([#967](https://github.com/equinor/vscode-septic/issues/967)) ([8d0e47f](https://github.com/equinor/vscode-septic/commit/8d0e47f1e300072b881d1dc2b73c0d4375b28874))
+* **deps-dev:** bump esbuild from 0.27.4 to 0.28.1 ([#953](https://github.com/equinor/vscode-septic/issues/953)) ([3e566c0](https://github.com/equinor/vscode-septic/commit/3e566c02ec1964b785719e9252259ac7cb8642b6))
+* **deps-dev:** bump the minor-and-patch group across 1 directory with 4 updates ([#1001](https://github.com/equinor/vscode-septic/issues/1001)) ([7871cd4](https://github.com/equinor/vscode-septic/commit/7871cd410381227c6ae096b4e5257758fdce61d8))
+* **deps-dev:** bump typescript from 5.9.3 to 6.0.3 ([#961](https://github.com/equinor/vscode-septic/issues/961)) ([b09bae0](https://github.com/equinor/vscode-septic/commit/b09bae03e44aa6a3614d248eefc75c1abf2a2098))
+* **deps:** bump @vscode/test-cli from 0.0.12 to 0.0.15 ([#951](https://github.com/equinor/vscode-septic/issues/951)) ([b6372b8](https://github.com/equinor/vscode-septic/commit/b6372b8f1f7cc26bc5150b08ce0fd40eb68b6191))
+* **deps:** bump @vscode/test-electron from 2.5.2 to 3.0.0 ([#948](https://github.com/equinor/vscode-septic/issues/948)) ([7f30142](https://github.com/equinor/vscode-septic/commit/7f301420903f64900afb07fac1d2e053f4dfe1db))
+* **deps:** bump js-yaml from 4.1.1 to 4.2.0 in the npm_and_yarn group across 1 directory ([#954](https://github.com/equinor/vscode-septic/issues/954)) ([814aa36](https://github.com/equinor/vscode-septic/commit/814aa36fd5a1ce5085f675e5d8908584ea515052))
+* **deps:** bump js-yaml from 4.3.0 to 5.0.0 ([#964](https://github.com/equinor/vscode-septic/issues/964)) ([6444ad3](https://github.com/equinor/vscode-septic/commit/6444ad3d48ffce974be726a36c7c1c4f328c727b))
+* **deps:** bump js-yaml from 5.2.0 to 5.4.1 ([#990](https://github.com/equinor/vscode-septic/issues/990)) ([07fc0d1](https://github.com/equinor/vscode-septic/commit/07fc0d101ffb3bf43ff46dc9073bfc49eb11e2b8))
+* **deps:** bump the minor-and-patch group across 1 directory with 15 updates ([#989](https://github.com/equinor/vscode-septic/issues/989)) ([095e170](https://github.com/equinor/vscode-septic/commit/095e1709b2528263e9e5a7fae2ce0d579dbac433))
+* **deps:** bump the minor-and-patch group across 1 directory with 4 updates ([#966](https://github.com/equinor/vscode-septic/issues/966)) ([3fad303](https://github.com/equinor/vscode-septic/commit/3fad303c5a026776ec4bcb67caea7413936f43e3))
+* **deps:** bump the minor-and-patch group with 4 updates ([#1002](https://github.com/equinor/vscode-septic/issues/1002)) ([c3a5f5a](https://github.com/equinor/vscode-septic/commit/c3a5f5a57201f794ccc378c3a9215e2292de4e25))
+* **deps:** bump the minor-and-patch group with 6 updates ([#958](https://github.com/equinor/vscode-septic/issues/958)) ([189d153](https://github.com/equinor/vscode-septic/commit/189d153c1cf2ddfeb24b1126aa6e9484d059ed99))
+* **deps:** bump tsx from 4.21.0 to 4.22.4 ([#952](https://github.com/equinor/vscode-septic/issues/952)) ([a4ce7fe](https://github.com/equinor/vscode-septic/commit/a4ce7fee1d6bdfb3dc6fc53ce70b898d53976a47))
+* **deps:** bump vscode-languageclient from 9.0.1 to 10.0.0 ([#959](https://github.com/equinor/vscode-septic/issues/959)) ([7f9692b](https://github.com/equinor/vscode-septic/commit/7f9692b60aa04a3ea22dbe91a7ea68b502a4ff5e))
+* **deps:** bump vscode-languageserver from 9.0.1 to 10.0.0 ([#960](https://github.com/equinor/vscode-septic/issues/960)) ([33c4113](https://github.com/equinor/vscode-septic/commit/33c4113f5412af202b99431726b4e3c83ac43ca9))
+* **deps:** remove @vscode/prompt-tsx ([#930](https://github.com/equinor/vscode-septic/issues/930)) ([f2d4ae1](https://github.com/equinor/vscode-septic/commit/f2d4ae133430ac9bd512030ed2bc5492474ce55d))
+* **deps:** remove unused @types/js-yaml ([#1008](https://github.com/equinor/vscode-septic/issues/1008)) ([8a57eed](https://github.com/equinor/vscode-septic/commit/8a57eede210ad91fedbf249f56e19f83bf78d5c1))
+* **deps:** remove unused npm-run-all dependency ([#956](https://github.com/equinor/vscode-septic/issues/956)) ([d2e0cf1](https://github.com/equinor/vscode-septic/commit/d2e0cf118372a83d1f4c74509251061315239422))
+
+
+### 👷 CI/CD
+
+* test with vscode minimum, stable and insiders versions ([#1007](https://github.com/equinor/vscode-septic/issues/1007)) ([ca0f7eb](https://github.com/equinor/vscode-septic/commit/ca0f7eb7c1cfe6a573b520546ef66a19ce2127e9))
+
+
+### 📚 Documentation
+
+* update Septic documentation for latest ([#937](https://github.com/equinor/vscode-septic/issues/937)) ([280e66a](https://github.com/equinor/vscode-septic/commit/280e66ad32bc4c8c35d66f306b56fc704280e9a4))
+* update Septic documentation for v3.10.0 ([#984](https://github.com/equinor/vscode-septic/issues/984)) ([1e91dfb](https://github.com/equinor/vscode-septic/commit/1e91dfb277322adab4fd8381fb7bc2670a55e2e2))
+* update Septic documentation for v3.11.0 ([#987](https://github.com/equinor/vscode-septic/issues/987)) ([2643789](https://github.com/equinor/vscode-septic/commit/264378950319b67723a21eee5841d54507466b56))
+* update Septic documentation for v3.8.2 ([#943](https://github.com/equinor/vscode-septic/issues/943)) ([88ca899](https://github.com/equinor/vscode-septic/commit/88ca899c2024c7b19ea2529570ee90165166aae7))
+* update Septic documentation for v3.9.0 ([#982](https://github.com/equinor/vscode-septic/issues/982)) ([424e98b](https://github.com/equinor/vscode-septic/commit/424e98b076e69e0baf10bc125ddf31bd4fc0fe51))
+
+
+### ✨ Features
+
+* add warning/error on wrong filename in SCG YAML ([#945](https://github.com/equinor/vscode-septic/issues/945)) ([26eed81](https://github.com/equinor/vscode-septic/commit/26eed81c2d3b80c2d784ed7dc0bc90bbdf96a1a1))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @equinor/septic-config-lib bumped to 1.4.0
+
 ## [1.30.2](https://github.com/equinor/vscode-septic/compare/septic-config-v1.30.1...septic-config-v1.30.2) (2026-03-26)
 
 

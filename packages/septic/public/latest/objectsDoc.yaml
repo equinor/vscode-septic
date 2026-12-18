@@ -60,6 +60,63 @@
     noCnfg: false
     nosnippet: false
     tags: []
+- name: BadCalcList
+  description: List of bad calcs in application
+  parents:
+  - DisplayGroup
+  attributes:
+  - name: Row
+    description: Position in a gridded display group
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '1'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Col
+    description: position in a gridded display group
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '1'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: RowSize
+    description: Height of item in a gridded group
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '-1'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: ColSize
+    description: Width of item in a gridded group
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '-1'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
 - name: BadXvrList
   description: List of bad xvrs in application
   parents:
@@ -520,6 +577,83 @@
     noCnfg: false
     nosnippet: false
     tags: []
+- name: ColAModel
+  description: ''
+  parents:
+  - SmpcAppl
+  - NMPCAppl
+  attributes: []
+- name: ColAProc
+  description: Nonlinear process, where the models are taken from the subr with same
+    ID
+  parents:
+  - System
+  attributes:
+  - name: Volume
+    description: Well volume [m3]
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '100'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Height
+    description: Well vertical height [m]
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '2000'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Density
+    description: Oil density [kg/m3]
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '700'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Compressibility
+    description: Oil compressibility [bar]
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '500'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: ProductionIndex
+    description: Production index [m3/h/bar]
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '8'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
 - name: ColumnList
   description: "The Xvrs listed are placed in a new column to the right of the corresponding\
     \ XvrList\r\n  The heading text is used as heading for the new column<br>"
@@ -698,37 +832,6 @@
     noCnfg: false
     nosnippet: false
     tags: []
-  - name: Mode
-    description: Desired mode of CV
-    dataType: enum
-    list: false
-    enums:
-    - STOPPED
-    - TRACKING
-    - ACTIVE
-    default:
-    - STOPPED
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
-  - name: Auto
-    description: Autoscaling of plot
-    dataType: enum
-    list: false
-    enums:
-    - 'ON'
-    - 'OFF'
-    default:
-    - 'OFF'
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
   - name: PlotMax
     description: Max plotting range
     dataType: float
@@ -781,19 +884,6 @@
     noCnfg: false
     nosnippet: false
     tags: []
-  - name: MaxChg
-    description: User input dValue checking
-    dataType: float
-    list: false
-    enums: []
-    default:
-    - '-1'
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
   - name: Unit
     description: Unit of measurement
     dataType: string
@@ -819,6 +909,22 @@
     - Bad
     snippet: ''
     calc: true
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Mode
+    description: Desired mode of CV
+    dataType: enum
+    list: false
+    enums:
+    - STOPPED
+    - TRACKING
+    - ACTIVE
+    default:
+    - STOPPED
+    postfix: []
+    snippet: ''
+    calc: false
     noCnfg: false
     nosnippet: false
     tags: []
@@ -855,6 +961,19 @@
     enums: []
     default:
     - '10'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MaxChg
+    description: User input dValue checking
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '-1'
     postfix: []
     snippet: ''
     calc: false
@@ -1018,7 +1137,7 @@
     default:
     - '1'
     - '30'
-    - '90'
+    - '80'
     postfix: []
     snippet: ''
     calc: false
@@ -1320,6 +1439,73 @@
     noCnfg: false
     nosnippet: false
     tags: []
+  - name: MeasMaxChange
+    description: Measurement validation max change from previous sample, 0 is off
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasMaxChangeHold
+    description: Samples to keep Meas BAD after a max change violation
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasFreezeTolerance
+    description: Freeze detection, smaller change is no change, 0 is off
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasFreezeSamples
+    description: Samples without change before freeze detection sets Meas BAD
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '10'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasValid
+    description: OFF if meas validation has set Meas BAD, else ON
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'ON'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: true
+    nosnippet: false
+    tags: []
   - name: LockHL
     description: Lock high limit from operator changes
     dataType: enum
@@ -1401,8 +1587,21 @@
     noCnfg: true
     nosnippet: false
     tags: []
+  - name: CurVal
+    description: Current value, equal to OpenLoop at current sample
+    dataType: float
+    list: false
+    enums: []
+    default: []
+    postfix: []
+    snippet: ''
+    calc: true
+    noCnfg: true
+    nosnippet: false
+    tags: []
   - name: ColdStart
-    description: Reset open loop when CV is activated
+    description: "Reset open loop when CV is activated. Note that the open loop is\
+      \ always reset when the CV goes from\r\n  OFF/FAILED to TRACKING or higher"
     dataType: enum
     list: false
     enums:
@@ -1744,21 +1943,6 @@
     noCnfg: false
     nosnippet: false
     tags: []
-  - name: Mode
-    description: Desired mode of DV
-    dataType: enum
-    list: false
-    enums:
-    - STOPPED
-    - TRACKING
-    default:
-    - STOPPED
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
   - name: PlotMax
     description: Max plotting range
     dataType: float
@@ -1839,45 +2023,6 @@
     noCnfg: false
     nosnippet: false
     tags: []
-  - name: GrpMask
-    description: Member of group if group bit 1
-    dataType: bit31
-    list: false
-    enums: []
-    default:
-    - '0000000000000000000000000000001'
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
-  - name: GrpType
-    description: Critical to group if group bit 1
-    dataType: bit31
-    list: false
-    enums: []
-    default:
-    - '0000000000000000000000000000000'
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
-  - name: Span
-    description: Expected operating span
-    dataType: float
-    list: false
-    enums: []
-    default:
-    - '10'
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
   - name: MeasValidation
     description: Initial state of measurement validation
     dataType: enum
@@ -1913,6 +2058,127 @@
     enums: []
     default:
     - -1e+10
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasMaxChange
+    description: Measurement validation max change from previous sample, 0 is off
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasMaxChangeHold
+    description: Samples to keep Meas BAD after a max change violation
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasFreezeTolerance
+    description: Freeze detection, smaller change is no change, 0 is off
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasFreezeSamples
+    description: Samples without change before freeze detection sets Meas BAD
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '10'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasValid
+    description: OFF if meas validation has set Meas BAD, else ON
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'ON'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: true
+    nosnippet: false
+    tags: []
+  - name: Mode
+    description: Desired mode of DV
+    dataType: enum
+    list: false
+    enums:
+    - STOPPED
+    - TRACKING
+    default:
+    - STOPPED
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: GrpMask
+    description: Member of group if group bit 1
+    dataType: bit31
+    list: false
+    enums: []
+    default:
+    - '0000000000000000000000000000001'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: GrpType
+    description: Critical to group if group bit 1
+    dataType: bit31
+    list: false
+    enums: []
+    default:
+    - '0000000000000000000000000000000'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Span
+    description: Expected operating span
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '10'
     postfix: []
     snippet: ''
     calc: false
@@ -2289,32 +2555,6 @@
     noCnfg: false
     nosnippet: false
     tags: []
-  - name: GrpMask
-    description: Member of group if group bit 1
-    dataType: bit31
-    list: false
-    enums: []
-    default:
-    - '0000000000000000000000000000001'
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
-  - name: GrpType
-    description: Critical to group if group bit 1
-    dataType: bit31
-    list: false
-    enums: []
-    default:
-    - '0000000000000000000000000000000'
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
   - name: Span
     description: Expected operating span
     dataType: float
@@ -2326,6 +2566,114 @@
     snippet: ''
     calc: false
     noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasValidation
+    description: Initial state of measurement validation
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'OFF'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasHighLimit
+    description: Measurement validation high limit
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - 1e+10
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasLowLimit
+    description: Measurement validation low limit
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - -1e+10
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasMaxChange
+    description: Measurement validation max change from previous sample, 0 is off
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasMaxChangeHold
+    description: Samples to keep Meas BAD after a max change violation
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasFreezeTolerance
+    description: Freeze detection, smaller change is no change, 0 is off
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasFreezeSamples
+    description: Samples without change before freeze detection sets Meas BAD
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '10'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasValid
+    description: OFF if meas validation has set Meas BAD, else ON
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'ON'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: true
     nosnippet: false
     tags: []
   - name: Meas
@@ -2427,7 +2775,7 @@
     list: false
     enums: []
     default:
-    - '0'
+    - '100'
     postfix: []
     snippet: ''
     calc: false
@@ -2442,24 +2790,6 @@
     enums: []
     default:
     - '-1'
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
-  - name: Color
-    description: Color used in plots for the variable
-    dataType: enum
-    list: false
-    enums:
-    - BLACK
-    - GREEN
-    - RED
-    - YELLOW
-    - MAGENTA
-    default:
-    - BLACK
     postfix: []
     snippet: ''
     calc: false
@@ -2511,8 +2841,8 @@
   - System
   attributes: []
 - name: FdtaProc
-  description: "Filedata process, playback or basecase comparison of data file, *.dta\r\
-    \n  If configured, the filename is taken from Path, else the id is used for filename"
+  description: "Filedata process, playback or basecase comparison of data file, *.dta\n\
+    \  If configured, the filename is taken from Path, else the id is used for filename"
   parents:
   - System
   attributes:
@@ -3188,6 +3518,70 @@
     tags: []
   - name: Y2
     description: Y-position of lower right corner of label relative to image in pixels.
+      Y1 < Y2
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '-1'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+- name: ImageXYPlot
+  description: "XYPlot overlaid image. Name of object = id of an existing XYPlot (in\
+    \ any DisplayGroup) to show.\r\n  The XYPlot with its Curve/DynCurve/DynPoint\
+    \ items is configured as usual in a DisplayGroup;\r\n  this item only references\
+    \ it. An unknown id is reported and the item is skipped."
+  parents:
+  - Image
+  attributes:
+  - name: X1
+    description: X-position of upper left corner of plot relative to image in pixels.
+      X1 < X2
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '-1'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Y1
+    description: Y-position of upper left corner of plot relative to image in pixels.
+      Y1 < Y2
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '-1'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: X2
+    description: X-position of lower right corner of plot relative to image in pixels.
+      X1 < X2
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '-1'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Y2
+    description: Y-position of lower right corner of plot relative to image in pixels.
       Y1 < Y2
     dataType: int
     list: false
@@ -4381,37 +4775,6 @@
     noCnfg: false
     nosnippet: false
     tags: []
-  - name: Mode
-    description: Desired mode of MV
-    dataType: enum
-    list: false
-    enums:
-    - STOPPED
-    - TRACKING
-    - ACTIVE
-    default:
-    - STOPPED
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
-  - name: Auto
-    description: Autoscaling of plot
-    dataType: enum
-    list: false
-    enums:
-    - 'ON'
-    - 'OFF'
-    default:
-    - 'OFF'
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
   - name: PlotMax
     description: Max plotting range
     dataType: float
@@ -4464,19 +4827,6 @@
     noCnfg: false
     nosnippet: false
     tags: []
-  - name: MaxChg
-    description: User input dValue checking
-    dataType: float
-    list: false
-    enums: []
-    default:
-    - '-1'
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
   - name: Unit
     description: Unit of measurement
     dataType: string
@@ -4502,6 +4852,22 @@
     - Bad
     snippet: ''
     calc: true
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Mode
+    description: Desired mode of MV
+    dataType: enum
+    list: false
+    enums:
+    - STOPPED
+    - TRACKING
+    - ACTIVE
+    default:
+    - STOPPED
+    postfix: []
+    snippet: ''
+    calc: false
     noCnfg: false
     nosnippet: false
     tags: []
@@ -4538,6 +4904,19 @@
     enums: []
     default:
     - '10'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MaxChg
+    description: User input dValue checking
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '-1'
     postfix: []
     snippet: ''
     calc: false
@@ -4727,7 +5106,7 @@
     noCnfg: false
     nosnippet: false
     tags: []
-  - name: FulfReScale
+  - name: FulfUniScale
     description: Rescaling of fulf if moving wrong direction from Iv
     dataType: float
     list: false
@@ -4810,6 +5189,73 @@
     snippet: ''
     calc: false
     noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasMaxChange
+    description: Measurement validation max change from previous sample, 0 is off
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasMaxChangeHold
+    description: Samples to keep Meas BAD after a max change violation
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasFreezeTolerance
+    description: Freeze detection, smaller change is no change, 0 is off
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasFreezeSamples
+    description: Samples without change before freeze detection sets Meas BAD
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '10'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasValid
+    description: OFF if meas validation has set Meas BAD, else ON
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'ON'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: true
     nosnippet: false
     tags: []
   - name: LockHL
@@ -5039,6 +5485,24 @@
     - 'OFF'
     default:
     - 'OFF'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: SolveMode
+    description: "BOTH: steady-state then dynamic solve. STDSOLVEONLY: steady-state\
+      \ only, MVs stepped toward\n  SSval limited by MaxUp/MaxDn. DYNSOLVEONLY: dynamic\
+      \ solve only with raw SetPnt/Iv/High/Low as targets"
+    dataType: enum
+    list: false
+    enums:
+    - BOTH
+    - STDSOLVEONLY
+    - DYNSOLVEONLY
+    default:
+    - BOTH
     postfix: []
     snippet: ''
     calc: false
@@ -5731,6 +6195,96 @@
     noCnfg: false
     nosnippet: false
     tags: []
+- name: ParquetProc
+  description: "Playback of historian data from a directory of flushed parquet segments\n\
+    \  If configured, the directory is taken from Path, else the id is used."
+  parents:
+  - System
+  attributes:
+  - name: Text1
+    description: Text1
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '""'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Text2
+    description: Text2
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '""'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Path
+    description: Directory holding the historian segment directories, absolute or
+      relative
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '""'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: true
+    tags: []
+  - name: Mode
+    description: Playback or comparison of the current run against the recording
+    dataType: enum
+    list: false
+    enums:
+    - BaseCase
+    - Playback
+    default:
+    - Playback
+    postfix: []
+    snippet: ${2|Playback,BaseCase|}
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: SkipEvr
+    description: Skip all Evrs in playback
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'OFF'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Nstep
+    description: Steps per recorded iteration. For recordings with sampling time larger
+      than Nsecs
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '1'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
 - name: PriorityTable
   description: Table of priority levels for cvrs and mvrs
   parents:
@@ -5985,32 +6539,6 @@
     noCnfg: false
     nosnippet: false
     tags: []
-  - name: GrpMask
-    description: Member of group if group bit 1
-    dataType: bit31
-    list: false
-    enums: []
-    default:
-    - '0000000000000000000000000000001'
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
-  - name: GrpType
-    description: Critical to group if group bit 1
-    dataType: bit31
-    list: false
-    enums: []
-    default:
-    - '0000000000000000000000000000000'
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
   - name: Span
     description: Expected operating span
     dataType: float
@@ -6063,6 +6591,21 @@
     snippet: ''
     calc: false
     noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasValid
+    description: OFF if meas validation has set Meas BAD, else ON
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'ON'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: true
     nosnippet: false
     tags: []
   - name: HighLimit
@@ -8062,6 +8605,129 @@
     noCnfg: false
     nosnippet: false
     tags: []
+- name: SopcSampleTvr
+  description: Sample-based OPC measurement connection, lab or online analyser(GC).
+    Read on change/async
+  parents:
+  - SopcProc
+  attributes:
+  - name: Text1
+    description: Free text description of object
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '""'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Text2
+    description: Free text description of object
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '""'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasTag
+    description: Main measurement tag READ
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '""'
+    postfix: []
+    snippet: '"${2}"'
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: SampleTimeTag
+    description: Optional sample time tag READ
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '"NotUsed"'
+    postfix: []
+    snippet: '"NotUsed"'
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: StatusTag
+    description: Optional sample status tag WRITE
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '"NotUsed"'
+    postfix: []
+    snippet: '"NotUsed"'
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: NormSdevTag
+    description: Optional normalized std.dev tag WRITE
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '"NotUsed"'
+    postfix: []
+    snippet: '"NotUsed"'
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: OperAcceptTag
+    description: Optional operator-accept tag READ
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '"NotUsed"'
+    postfix: []
+    snippet: '"NotUsed"'
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: SampleTimeInfoTag
+    description: Optional sample-time info tag WRITE
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '"NotUsed"'
+    postfix: []
+    snippet: '"NotUsed"'
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: ModelValueTag
+    description: Optional model value tag WRITE
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '"NotUsed"'
+    postfix: []
+    snippet: '"NotUsed"'
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
 - name: SopcTvr
   description: Trending variable OPC connection
   parents:
@@ -8428,6 +9094,73 @@
     noCnfg: false
     nosnippet: false
     tags: []
+  - name: MeasMaxChange
+    description: Measurement validation max change from previous sample, 0 is off
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasMaxChangeHold
+    description: Samples to keep Meas BAD after a max change violation
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasFreezeTolerance
+    description: Freeze detection, smaller change is no change, 0 is off
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasFreezeSamples
+    description: Samples without change before freeze detection sets Meas BAD
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '10'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasValid
+    description: OFF if meas validation has set Meas BAD, else ON
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'ON'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: true
+    nosnippet: false
+    tags: []
 - name: System
   description: Description of system object
   parents: []
@@ -8552,7 +9285,8 @@
     nosnippet: false
     tags: []
   - name: GrpLock
-    description: Groups locked for update
+    description: Deprecated, superseded by DisplayGroup Locked=. Loaded but no longer
+      saved
     dataType: bit31
     list: false
     enums: []
@@ -8653,19 +9387,6 @@
     enums: []
     default:
     - '1000'
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
-  - name: DebugOn
-    description: Description
-    dataType: bit8
-    list: false
-    enums: []
-    default:
-    - '00000000'
     postfix: []
     snippet: ''
     calc: false
@@ -8873,6 +9594,102 @@
     noCnfg: false
     nosnippet: false
     tags: []
+  - name: Grpc
+    description: Enable the gRPC server
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'OFF'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: HistoryLogging
+    description: Enable Parquet history logging
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'OFF'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: GrpcPort
+    description: Port used by the gRPC server
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '13013'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: GrpcAddr
+    description: Bind address for the gRPC server
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '"127.0.0.1"'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: HistoryDataDir
+    description: Directory for Parquet history logs
+    dataType: string
+    list: false
+    enums: []
+    default:
+    - '"data/"'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: FlushDelay
+    description: Iterations to wait after the keyframe following a history segment
+      cap before flushing to Parquet
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MaxHistorySegments
+    description: Maximum number of history segments to keep before pruning the oldest
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '10'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
   - name: Nxupd
     description: Refresh rate of X window
     dataType: int
@@ -8915,6 +9732,184 @@
   - name: ShowUpdateCounter
     description: Enable counter on RUIs showing secs until next update is expected
       from master
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'ON'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: DtaLogging
+    description: Enable data logging for the application
+    dataType: enum
+    list: false
+    enums:
+    - 'ON'
+    - 'OFF'
+    default:
+    - 'ON'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: LogLevel
+    description: Log level for default system logger
+    dataType: enum
+    list: false
+    enums:
+    - TRACE
+    - DEBUG
+    - INFO
+    - WARNING
+    - ERROR
+    - CRITICAL
+    - 'OFF'
+    default:
+    - INFO
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MpcLogLevel
+    description: Log level for MPC area logger
+    dataType: enum
+    list: false
+    enums:
+    - TRACE
+    - DEBUG
+    - INFO
+    - WARNING
+    - ERROR
+    - CRITICAL
+    - 'OFF'
+    default:
+    - WARNING
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: OpcDaLogLevel
+    description: Log level for OPC DA area logger
+    dataType: enum
+    list: false
+    enums:
+    - TRACE
+    - DEBUG
+    - INFO
+    - WARNING
+    - ERROR
+    - CRITICAL
+    - 'OFF'
+    default:
+    - WARNING
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: OpcUaLogLevel
+    description: Log level for OPC UA area logger
+    dataType: enum
+    list: false
+    enums:
+    - TRACE
+    - DEBUG
+    - INFO
+    - WARNING
+    - ERROR
+    - CRITICAL
+    - 'OFF'
+    default:
+    - WARNING
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: CommsLogLevel
+    description: Log level for comms logger
+    dataType: enum
+    list: false
+    enums:
+    - TRACE
+    - DEBUG
+    - INFO
+    - WARNING
+    - ERROR
+    - CRITICAL
+    - 'OFF'
+    default:
+    - WARNING
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: AlgLogLevel
+    description: Log level for Alg logger
+    dataType: enum
+    list: false
+    enums:
+    - TRACE
+    - DEBUG
+    - INFO
+    - WARNING
+    - ERROR
+    - CRITICAL
+    - 'OFF'
+    default:
+    - 'OFF'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MaxLogFileSizeMB
+    description: Maximum MB per log file before a new timestamped file is started
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '200'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MaxLogFiles
+    description: Maximum number of files kept per log (general, lab, alg, cnc, startlogs);
+      the oldest are deleted
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '5'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: SaveDefaults
+    description: "Save parameters that have their default value when saving the config.\
+      \ OFF reduces the size of\n  saved configs"
     dataType: enum
     list: false
     enums:
@@ -9209,32 +10204,6 @@
     noCnfg: false
     nosnippet: false
     tags: []
-  - name: GrpMask
-    description: Member of group if group bit 1
-    dataType: bit31
-    list: false
-    enums: []
-    default:
-    - '0000000000000000000000000000001'
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
-  - name: GrpType
-    description: Critical to group if group bit 1
-    dataType: bit31
-    list: false
-    enums: []
-    default:
-    - '0000000000000000000000000000000'
-    postfix: []
-    snippet: ''
-    calc: false
-    noCnfg: false
-    nosnippet: false
-    tags: []
   - name: Span
     description: Expected operating span
     dataType: float
@@ -9289,18 +10258,98 @@
     noCnfg: false
     nosnippet: false
     tags: []
-  - name: Color
-    description: Color used in plots for the variable
+  - name: MeasMaxChange
+    description: Measurement validation max change from previous sample, 0 is off
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasMaxChangeHold
+    description: Samples to keep Meas BAD after a max change violation
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasFreezeTolerance
+    description: Freeze detection, smaller change is no change, 0 is off
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasFreezeSamples
+    description: Samples without change before freeze detection sets Meas BAD
+    dataType: int
+    list: false
+    enums: []
+    default:
+    - '10'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: MeasValid
+    description: OFF if meas validation has set Meas BAD, else ON
     dataType: enum
     list: false
     enums:
-    - BLACK
-    - GREEN
-    - RED
-    - YELLOW
-    - MAGENTA
+    - 'ON'
+    - 'OFF'
     default:
-    - BLACK
+    - 'ON'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: true
+    nosnippet: false
+    tags: []
+  - name: OutputType
+    description: Presentation of Meas in tables, BOOL as read-only checkbox, ENUM
+      as text from OutputEnums
+    dataType: enum
+    list: false
+    enums:
+    - DOUBLE
+    - BOOL
+    - ENUM
+    - INT
+    default:
+    - DOUBLE
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: OutputEnums
+    description: List of enum-strings to use with OutputType= ENUM
+    dataType: string
+    list: true
+    enums: []
+    default:
+    - '""'
     postfix: []
     snippet: ''
     calc: false
@@ -9941,7 +10990,11 @@
     nosnippet: false
     tags: []
   - name: credentialsPath
-    description: Path to file containing credentials for authentication.
+    description: "Path to file containing credentials for authentication. One Key=Value\
+      \ per line. Supported keys\n  (case-insensitive): ServerURL, UserName, Password.\
+      \ Values in the file override ServerURL=, UserName= and Password= in\n  the\
+      \ cnfg. If the file cannot be read or parsed, no connection is made (no anonymous\
+      \ fallback)."
     dataType: string
     list: false
     enums: []
@@ -9975,6 +11028,20 @@
     - 'OFF'
     default:
     - 'OFF'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: ReverseConnectPort
+    description: Port to listen on for reverse connect from server. 0 = disabled (normal
+      connect).
+    dataType: integer
+    list: false
+    enums: []
+    default:
+    - '0'
     postfix: []
     snippet: ''
     calc: false

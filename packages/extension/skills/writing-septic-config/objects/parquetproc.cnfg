@@ -1,0 +1,8 @@
+// Playback of historian data from a directory of flushed parquet segments
+  If configured, the directory is taken from Path, else the id is used.
+  ParquetProc:   ParquetProcName
+         Text1=  ""
+         Text2=  ""
+          Mode=  Playback
+       SkipEvr=  OFF
+         Nstep=  1

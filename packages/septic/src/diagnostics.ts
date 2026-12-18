@@ -53,7 +53,7 @@ export function isPureJinja(str: string) {
 }
 
 export const disableDiagnosticRegex =
-    /\/\/\s+noqa\b(?::([ \w,]*))?|\{#\s+noqa\b(?::([ \w,]*))?\s*#\}/i;
+    /\/\/\s+noqa\b(?::([ \w,]*))?|\{#-?\s+noqa\b(?::([ \w,]*)(?:[^\S ]\s*)?|\s*)-?#\}/i;
 export const diagnosticCodeRegex = /(E|W)[0-9]{3}/;
 const jinjaRegex = /\{\{[\S\s]*?\}\}|\{%[\S\s]*?%\}/;
 const blockCommentRegex = /^\/\*(\s[\S\s]*\s|\s)\*\/$/;
@@ -68,6 +68,7 @@ const maxAlgLength = 250;
     4**: Structure
     5**: References
     6**: Comments
+    7**: Files
 */
 export enum SepticDiagnosticCode {
     invalidIdentifier = "W101",
@@ -99,6 +100,8 @@ export enum SepticDiagnosticCode {
     unusedEvr = "W503",
     duplicate = "W504",
     invalidComment = "W601",
+    caseDiscrepancyPath = "W701",
+    missingFilePath = "E701",
 }
 
 export enum SepticDiagnosticLevel {
@@ -968,35 +971,22 @@ function validateCalcPvrIdentifierReferences(
             ),
         );
     }
-    const referenceToEvr = contextProvider.validateReferences(
-        obj.identifier!.name,
-        hasReferenceToEvr,
-    );
-    if (referenceToEvr) {
-        return diagnostics;
-    }
     const referenceToXvr = contextProvider.validateReferences(
         obj.identifier!.name,
         defaultRefValidationFunction,
     );
-    const severity = referenceToXvr
-        ? SepticDiagnosticLevel.warning
-        : SepticDiagnosticLevel.hint;
-    const message = referenceToXvr
-        ? `CalcPvr references non Evr ${obj.identifier!.name}`
-        : `No reference to Evr`;
-    const code = referenceToXvr
-        ? SepticDiagnosticCode.invalidReference
-        : SepticDiagnosticCode.missingReference;
+    if (referenceToXvr) {
+        return diagnostics;
+    }
     diagnostics.push(
         createDiagnostic(
-            severity,
+            SepticDiagnosticLevel.hint,
             {
                 start: doc.positionAt(obj.identifier!.start),
                 end: doc.positionAt(obj.identifier!.end),
             },
-            message,
-            code,
+            `No reference to Xvr`,
+            SepticDiagnosticCode.missingReference,
         ),
     );
     return diagnostics;
@@ -1026,15 +1016,6 @@ function validateUAApplReferences(
         ),
     ];
 }
-
-const hasReferenceToEvr: RefValidationFunction = (refs: SepticReference[]) => {
-    for (const ref of refs) {
-        if (ref.obj?.isType("Evr")) {
-            return true;
-        }
-    }
-    return false;
-};
 
 const hasDuplicateCalcPvrRef: RefValidationFunction = (
     refs: SepticReference[],

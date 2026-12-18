@@ -5,7 +5,7 @@
   "description": "Provides snippets, syntax highlighting and multi-level folding in Septic config files.",
   "author": "Equinor ASA",
   "license": "MIT",
-  "version": "1.30.2",
+  "version": "1.31.7",
   "repository": {
     "type": "git",
     "url": "https://github.com/equinor/vscode-septic"
@@ -15,11 +15,8 @@
     "multi-root ready"
   ],
   "engines": {
-    "vscode": "^1.110.0"
+    "vscode": "^1.138.0"
   },
-  "activationEvents": [
-    "onLanguage:septic"
-  ],
   "main": "./dist/extension",
   "contributes": {
     "chatSkills": [
@@ -119,12 +116,19 @@
             "v2.90",
             "v3.0",
             "v3.1",
+            "v3.10",
+            "v3.11",
+            "v3.12",
+            "v3.13",
+            "v3.14",
             "v3.2",
             "v3.3",
             "v3.4",
             "v3.5",
             "v3.6",
-            "v3.7"
+            "v3.7",
+            "v3.8",
+            "v3.9"
           ],
           "default": "latest",
           "description": "Select which version of Septic to use for documentation and diagnostics."
@@ -218,7 +222,12 @@
       "[septic]": {
         "files.encoding": "utf8",
         "editor.wordWrap": "on",
-        "editor.insertSpaces": true
+        "editor.insertSpaces": true,
+        "editor.snippetSuggestions": "top",
+        "editor.quickSuggestions": {
+          "other": "on"
+        },
+        "editor.inlineSuggest.suppressSuggestions": false
       },
       "hediet.vscode-drawio.customLibraries": [
         {
@@ -265,17 +274,20 @@
       "septic": [
         {
           "id": "septic-applications",
-          "name": "Applications"
+          "name": "Applications",
+          "icon": "./images/septic_black_and_white.svg"
         },
         {
           "id": "septic-scg-variables",
-          "name": "Scg/Jinja variables"
+          "name": "Scg/Jinja variables",
+          "icon": "./images/septic_black_and_white.svg"
         }
       ],
       "septic-functions-panel": [
         {
           "id": "septic-functions",
-          "name": "Functions"
+          "name": "Functions",
+          "icon": "./images/septic_black_and_white.svg"
         }
       ]
     },
@@ -418,20 +430,18 @@
     "package": "pnpm check-types && node esbuild.js --production && copyfiles -u 3 ../septic/public/* ../septic/public/**/*  dist/public",
     "lint": "eslint -c eslint.config.mjs ./client/src ./server/src",
     "integration-test": "pnpm build && pnpm build:test && vscode-test",
-    "test": "cross-env NODE_ENV=test mocha",
+    "test": "cross-env NODE_ENV=test TS_NODE_PROJECT=server/tsconfig.test.json mocha",
     "test_with_coverage": "pnpm build && nyc mocha --import ts-node/esm --require source-map-support/register --recursive server/src/test/**/*.test.ts "
   },
   "dependencies": {
     "@equinor/septic-config-lib": "workspace:*",
-    "@vscode/prompt-tsx": "^0.4.0-alpha.5",
-    "js-yaml": "^4.1.1"
+    "js-yaml": "^5.6.0"
   },
   "devDependencies": {
-    "@types/vscode": "^1.110.0",
-    "@vscode/test-cli": "^0.0.12",
-    "@vscode/test-electron": "^2.5.2",
-    "esbuild": "^0.27.4",
-    "npm-run-all": "^4.1.5",
-    "tsx": "^4.21.0"
+    "@types/vscode": "~1.138.0",
+    "@vscode/test-cli": "^0.0.16",
+    "@vscode/test-electron": "^3.1.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15"
   }
 }

@@ -1,20 +1,29 @@
+# Python helper scripts
+
 ## Setup
 
-1. Install python (dependent of plattform)
-2. Create virtual environment in `/script` (dependent of plattform)
-3. Activate virtual environment (dependent of plattform)
-4. Install requirments `pip install -r requirements.txt`
-5. Create `.env` file in `/scripts`
-6. Create GitHub API Access Token by following this [guide](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
-    - NB! Step 11 is required for accessing the SEPTIC Repo using the token.
-7. Add the personal access token to the `.env` file
-    - Add the line `API_TOKEN=YOUR_PERSONAL_TOKEN`
+1. Install `uv`, then create the Python 3.11 environment and install dependencies from the repository root:
+
+   ```pwsh
+   uv sync --project scripts
+   ```
+
+2. Create GitHub API Access Token by following this [guide](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
+   - Resource Owner: equinor
+   - Repository access: Only select repositories -> equinor/Septic
+   - Permissions: Contents, Read-only
+3. Create a `.env` file in `/scripts` and add the personal access token to the file like this: `API_TOKEN=YOUR_PERSONAL_TOKEN`
 
 ## Updating the documentation
 
 1. Set the desired branch to pull the documentation from for both calcs and objects by updating the variables in the top of `/scripts/main.py`
 2. Update the desired output path for both calcs and objects by updating the variables in the top of `/scripts/main.py`
-3. Run the script from the root of the project in the terminal or by using the VSCode Launch script `Update Documentation`.
+3. Run the script from the root of the project in the terminal or by using the VSCode Launch script `Update Documentation`:
+
+   ```pwsh
+   uv run --project scripts python scripts/main.py latest
+   ```
+
 4. Check the terminal for error messages
 
 ## Generating example files from snippets
@@ -25,13 +34,13 @@ The `generate_examples.py` script automatically creates example `.cnfg` files fo
 
 ```bash
 # Generate examples from the latest version (default)
-python scripts/generate_examples.py
+uv run --project scripts python scripts/generate_examples.py
 
 # Generate examples from a specific version
-python scripts/generate_examples.py v3_0
+uv run --project scripts python scripts/generate_examples.py v3_0
 
 # Specify custom output directory
-python scripts/generate_examples.py latest --output custom/path
+uv run --project scripts python scripts/generate_examples.py latest --output custom/path
 ```
 
 ### What it does

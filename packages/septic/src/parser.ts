@@ -412,13 +412,22 @@ export class SepticScanner {
     private jinja(type: string): void {
         while (
             !this.isAtEnd() &&
-            !(this.peek() === type && this.peekNext() === "}")
+            !(
+                (this.peek() === type && this.peekNext() === "}") ||
+                (type === "#" &&
+                    this.peek() === "-" &&
+                    this.peekNext() === "#" &&
+                    this.peekNextNext() === "}")
+            )
         ) {
             this.advance();
         }
         if (this.isAtEnd()) {
             this.addComment(SepticTokenType.jinjaComment);
             return;
+        }
+        if (type === "#" && this.peek() === "-") {
+            this.advance();
         }
         this.advance();
         this.advance();

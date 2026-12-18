@@ -1,11 +1,12 @@
 name: "🚀 Publish Extension"
+
 on:
   workflow_call:
-    secrets:
-      VSCE_PAT:
-        required: true
+
 permissions:
   contents: read
+  id-token: write
+
 jobs:
   publish:
     name: "🚀 Publish"
@@ -14,18 +15,16 @@ jobs:
       run:
         working-directory: packages/extension
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install pnpm
-        uses: pnpm/action-setup@v5
+        uses: pnpm/action-setup@v6
       - name: "Setup Node.js"
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
       - name: "Install dependencies"
         run: pnpm install
       - name: "Create Package"
         run: npx @vscode/vsce package --no-dependencies
       - name: Publish
-        run: npx @vscode/vsce publish --no-dependencies --pat $VSCE_PAT
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx @vscode/vsce publish --no-dependencies --oidc

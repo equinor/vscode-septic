@@ -11,6 +11,14 @@
   description: Appl Plot
   prefix: applplot
 - body:
+  - '  BadCalcList:   ${1:BadCalcListName}'
+  - '           Row=  1'
+  - '           Col=  1'
+  - '       RowSize=  -1'
+  - '       ColSize=  -1'
+  description: List of bad calcs in application
+  prefix: badcalclist
+- body:
   - '  BadXvrList:    ${1:BadXvrListName}'
   - '           Row=  1'
   - '           Col=  1'
@@ -67,6 +75,20 @@
   description: Chart Serie
   prefix: chartserie
 - body:
+  - '  ColAModel:     ${1:ColAModelName}'
+  description: ''
+  prefix: colamodel
+- body:
+  - '  ColAProc:      ${1:ColAProcName}'
+  - '        Volume=  100'
+  - '        Height=  2000'
+  - '       Density=  700'
+  - Compressibility=  500
+  - ProductionIndex=  8
+  description: Nonlinear process, where the models are taken from the subr with same
+    ID
+  prefix: colaproc
+- body:
   - '  ColumnList:    ${1:ColumnListName}'
   - '       Heading=  "${2}"'
   - '       Tooltip=  ""'
@@ -89,18 +111,17 @@
   - '  Cvr:           ${1:CvrName}'
   - '         Text1=  ""'
   - '         Text2=  ""'
-  - '          Mode=  STOPPED'
-  - '          Auto=  OFF'
   - '       PlotMax=  100'
   - '       PlotMin=  0'
   - '      PlotSpan=  -1'
   - '          Nfix=  ${2:1}'
-  - '        MaxChg=  -1'
   - '          Unit=  "${3}"'
   - '          Meas=  0'
+  - '          Mode=  STOPPED'
   - '       GrpMask=  0000000000000000000000000000001'
   - '       GrpType=  0000000000000000000000000000000'
   - '          Span=  10'
+  - '        MaxChg=  -1'
   - '     SetPntOff=  0'
   - '       HighOff=  100'
   - '        LowOff=  0'
@@ -112,7 +133,7 @@
   - '          Fulf=  1'
   - '     HighPnlty=  1'
   - '      LowPnlty=  1'
-  - '     RelxParam=  3    1    30    90'
+  - '     RelxParam=  3    1    30    80'
   - '   FulfReScale=  0.001'
   - '  FulfUniScale=  1'
   - '  FulfDynScale=  1'
@@ -135,6 +156,10 @@
   - MeasValidation=  OFF
   - ' MeasHighLimit=  1e+10'
   - '  MeasLowLimit=  -1e+10'
+  - ' MeasMaxChange=  0'
+  - MeasMaxChangeHold=  0
+  - MeasFreezeTolerance=  0
+  - MeasFreezeSamples=  10
   - '        LockHL=  OFF'
   - '        LockSP=  OFF'
   - '        LockLL=  OFF'
@@ -177,19 +202,23 @@
   - '  Dvr:           ${1:DvrName}'
   - '         Text1=  ""'
   - '         Text2=  ""'
-  - '          Mode=  STOPPED'
   - '       PlotMax=  100'
   - '       PlotMin=  0'
   - '      PlotSpan=  -1'
   - '          Nfix=  ${2:1}'
   - '          Unit=  "${3}"'
   - '          Meas=  0'
-  - '       GrpMask=  0000000000000000000000000000001'
-  - '       GrpType=  0000000000000000000000000000000'
-  - '          Span=  10'
   - MeasValidation=  OFF
   - ' MeasHighLimit=  1e+10'
   - '  MeasLowLimit=  -1e+10'
+  - ' MeasMaxChange=  0'
+  - MeasMaxChangeHold=  0
+  - MeasFreezeTolerance=  0
+  - MeasFreezeSamples=  10
+  - '          Mode=  STOPPED'
+  - '       GrpMask=  0000000000000000000000000000001'
+  - '       GrpType=  0000000000000000000000000000000'
+  - '          Span=  10'
   description: Disturbance Variable
   prefix: dvr
 - body:
@@ -234,9 +263,14 @@
   - '      PlotSpan=  -1'
   - '          Nfix=  ${2:1}'
   - '          Unit=  "${3}"'
-  - '       GrpMask=  0000000000000000000000000000001'
-  - '       GrpType=  0000000000000000000000000000000'
   - '          Span=  10'
+  - MeasValidation=  OFF
+  - ' MeasHighLimit=  1e+10'
+  - '  MeasLowLimit=  -1e+10'
+  - ' MeasMaxChange=  0'
+  - MeasMaxChangeHold=  0
+  - MeasFreezeTolerance=  0
+  - MeasFreezeSamples=  10
   - '          Meas=  0'
   - '     UserInput=  ${4|OFF,BOOL,ENUM,INT,DOUBLE,ON|}'
   - '     UserEnums=  1'
@@ -244,9 +278,8 @@
   - '    UserAccess=  WRRR'
   - '      UserMeas=  0'
   - '      MinInput=  0'
-  - '      MaxInput=  0'
+  - '      MaxInput=  100'
   - ValidationLimit=  -1
-  - '         Color=  BLACK'
   description: Estimated/calculated Variable
   prefix: evr
 - body:
@@ -271,8 +304,8 @@
   - '          Mode=  ${2|Playback,PlayBack_nomode,BaseCase|}'
   - '       SkipEvr=  OFF'
   - '         Nstep=  1'
-  description: "Filedata process, playback or basecase comparison of data file, *.dta\r\
-    \n  If configured, the filename is taken from Path, else the id is used for filename"
+  description: "Filedata process, playback or basecase comparison of data file, *.dta\n\
+    \  If configured, the filename is taken from Path, else the id is used for filename"
   prefix: fdtaproc
 - body:
   - '  FreeMeas:      ${1:FreeMeasName}'
@@ -351,6 +384,17 @@
   - '            Y2=  -1'
   description: Image Text Xvr
   prefix: imagetextxvr
+- body:
+  - '  ImageXYPlot:   ${1:ImageXYPlotName}'
+  - '            X1=  -1'
+  - '            Y1=  -1'
+  - '            X2=  -1'
+  - '            Y2=  -1'
+  description: "XYPlot overlaid image. Name of object = id of an existing XYPlot (in\
+    \ any DisplayGroup) to show.\r\n  The XYPlot with its Curve/DynCurve/DynPoint\
+    \ items is configured as usual in a DisplayGroup;\r\n  this item only references\
+    \ it. An unknown id is reported and the item is skipped."
+  prefix: imagexyplot
 - body:
   - '  ImageXvr:      ${1:ImageXvrName}'
   - BackgroundColor=  "white"
@@ -496,18 +540,17 @@
   - '  Mvr:           ${1:MvrName}'
   - '         Text1=  ""'
   - '         Text2=  ""'
-  - '          Mode=  STOPPED'
-  - '          Auto=  OFF'
   - '       PlotMax=  100'
   - '       PlotMin=  0'
   - '      PlotSpan=  -1'
   - '          Nfix=  1'
-  - '        MaxChg=  -1'
   - '          Unit=  ""'
   - '          Meas=  0'
+  - '          Mode=  STOPPED'
   - '       GrpMask=  0000000000000000000000000000001'
   - '       GrpType=  0000000000000000000000000000000'
   - '          Span=  10'
+  - '        MaxChg=  -1'
   - '        HighOn=  1e+10'
   - '         LowOn=  -1e+10'
   - '  ProcessValue=  0'
@@ -518,12 +561,16 @@
   - '         IvRoc=  -1'
   - '        IvPrio=  99'
   - '          Fulf=  1'
-  - '   FulfReScale=  0'
+  - '  FulfUniScale=  0'
   - '  FulfDynScale=  1'
   - '      Blocking=  6    2     4     7    11    16    22'
   - MeasValidation=  OFF
   - ' MeasHighLimit=  1e+10'
   - '  MeasLowLimit=  -1e+10'
+  - ' MeasMaxChange=  0'
+  - MeasMaxChangeHold=  0
+  - MeasFreezeTolerance=  0
+  - MeasFreezeSamples=  10
   - '        LockHL=  OFF'
   - '        LockIV=  OFF'
   - '        LockLL=  OFF'
@@ -547,6 +594,7 @@
   - '       DesMode=  STOPPED'
   - '       FailMax=  0'
   - '       IterOpt=  OFF'
+  - '     SolveMode=  BOTH'
   - '   IterNewSens=  OFF'
   - '     IterQpMax=  0'
   - '   IterLineMax=  0'
@@ -612,6 +660,16 @@
   description: OPC Process Plot
   prefix: opcprocplot
 - body:
+  - '  ParquetProc:   ${1:ParquetProcName}'
+  - '         Text1=  ""'
+  - '         Text2=  ""'
+  - '          Mode=  ${2|Playback,BaseCase|}'
+  - '       SkipEvr=  OFF'
+  - '         Nstep=  1'
+  description: "Playback of historian data from a directory of flushed parquet segments\n\
+    \  If configured, the directory is taken from Path, else the id is used."
+  prefix: parquetproc
+- body:
   - '  PriorityTable:  ${1:PriorityTableName}'
   - '           Row=  -1'
   - '           Col=  -1'
@@ -639,8 +697,6 @@
   - '          Nfix=  1'
   - '          Unit=  ""'
   - '          Meas=  0'
-  - '       GrpMask=  0000000000000000000000000000001'
-  - '       GrpType=  0000000000000000000000000000000'
   - '          Span=  10'
   - MeasValidation=  OFF
   - ' MeasHighLimit=  1e+10'
@@ -820,6 +876,20 @@
   description: SopcProc description
   prefix: sopcproc
 - body:
+  - '  SopcSampleTvr:  ${1:SopcSampleTvrName}'
+  - '         Text1=  ""'
+  - '         Text2=  ""'
+  - '       MeasTag=  "${2}"'
+  - ' SampleTimeTag=  "NotUsed"'
+  - '     StatusTag=  "NotUsed"'
+  - '   NormSdevTag=  "NotUsed"'
+  - ' OperAcceptTag=  "NotUsed"'
+  - SampleTimeInfoTag=  "NotUsed"
+  - ' ModelValueTag=  "NotUsed"'
+  description: Sample-based OPC measurement connection, lab or online analyser(GC).
+    Read on change/async
+  prefix: sopcsampletvr
+- body:
   - '  SopcTvr:       ${1:SopcTvrName}'
   - '         Text1=  ""'
   - '         Text2=  ""'
@@ -858,6 +928,10 @@
   - MeasValidation=  OFF
   - ' MeasHighLimit=  1e+10'
   - '  MeasLowLimit=  -1e+10'
+  - ' MeasMaxChange=  0'
+  - MeasMaxChangeHold=  0
+  - MeasFreezeTolerance=  0
+  - MeasFreezeSamples=  10
   description: "State Variable\r\n  Use with subroutine model (SubrModl) for a variable\
     \ with nominal response calulated by the model. Transport\r\n  mechanism to/from\
     \ model is identical to a Cvr"
@@ -882,7 +956,6 @@
   - '       UserPwd=  ""'
   - '          Terr=  0'
   - '       DebugNR=  1000'
-  - '       DebugOn=  00000000'
   - '      FontSize=  -1'
   - '  InitialGroup=  -1'
   - ShowText1WithName=  OFF
@@ -898,9 +971,26 @@
   - MinimizeByHide=  OFF
   - HideCloseButton=  OFF
   - OPCSampleTimeOffset=  0
+  - '          Grpc=  OFF'
+  - HistoryLogging=  OFF
+  - '      GrpcPort=  13013'
+  - '      GrpcAddr=  "127.0.0.1"'
+  - HistoryDataDir=  "data/"
+  - '    FlushDelay=  0'
+  - MaxHistorySegments=  10
   - '  StepInterval=  0'
   - '       AutoRun=  0'
   - ShowUpdateCounter=  ON
+  - '    DtaLogging=  ON'
+  - '      LogLevel=  INFO'
+  - '   MpcLogLevel=  WARNING'
+  - ' OpcDaLogLevel=  WARNING'
+  - ' OpcUaLogLevel=  WARNING'
+  - ' CommsLogLevel=  WARNING'
+  - '   AlgLogLevel=  OFF'
+  - MaxLogFileSizeMB=  200
+  - '   MaxLogFiles=  5'
+  - '  SaveDefaults=  ON'
   description: Description of system object
   prefix: system
 - body:
@@ -934,13 +1024,17 @@
   - '          Nfix=  ${2:1}'
   - '          Unit=  "${3}"'
   - '          Meas=  0'
-  - '       GrpMask=  0000000000000000000000000000001'
-  - '       GrpType=  0000000000000000000000000000000'
   - '          Span=  10'
   - MeasValidation=  OFF
   - ' MeasHighLimit=  1e+10'
   - '  MeasLowLimit=  -1e+10'
-  - '         Color=  BLACK'
+  - ' MeasMaxChange=  0'
+  - MeasMaxChangeHold=  0
+  - MeasFreezeTolerance=  0
+  - MeasFreezeSamples=  10
+  - '    OutputType=  DOUBLE'
+  - '   OutputEnums=  1'
+  - '                 ""'
   description: Trend Variable Description
   prefix: tvr
 - body:
@@ -1018,6 +1112,7 @@
   - credentialsPath=  ""
   - '  SecurityMode=  NONE'
   - useSubscription=  OFF
+  - ReverseConnectPort=  0
   - '       RunMenu=  OFF'
   - '     xSchedule=  ""'
   - '        yPulse=  ""'

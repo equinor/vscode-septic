@@ -1,8 +1,11 @@
 name: 🎉 Release Please
+
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
+
 permissions:
   contents: write
   pull-requests: write
@@ -17,7 +20,7 @@ jobs:
     steps:
       - name: Create Release
         id: release
-        uses: googleapis/release-please-action@v4
+        uses: googleapis/release-please-action@v5
         with:
           config-file: .github/release-please-config.json
           manifest-file: .github/.release-please-manifest.json
@@ -26,13 +29,16 @@ jobs:
         run: |
           echo "Release outputs:"
           echo '${{ toJSON(steps.release.outputs) }}' | jq '.' || echo '${{ toJSON(steps.release.outputs) }}'
+
   publish_extension:
     name: "Publish Extension"
     if: ${{ needs.release_please.outputs.extension_release_created }}
     needs: [release_please]
     uses: ./.github/workflows/publish-extension.yml
-    secrets:
-      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+    permissions:
+      id-token: write
+      contents: read
+
   publish_lib:
     name: "Publish Lib"
     if: ${{ needs.release_please.outputs.lib_release_created }}
