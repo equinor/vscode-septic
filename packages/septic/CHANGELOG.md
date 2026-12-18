@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.4.8](https://github.com/equinor/vscode-septic/compare/septic-config-lib-v1.4.7...septic-config-lib-v1.4.8) (2026-12-18)
+
+
+### 🧹 Chores
+
+* **deps:** bump glob from 14.0.8 to 14.0.9 ([#1097](https://github.com/equinor/vscode-septic/issues/1097)) ([cdde27c](https://github.com/equinor/vscode-septic/commit/cdde27c69649f9c8e6185e72ec5afa3983ebce10))
+* **deps:** bump the minor-and-patch group across 1 directory with 8 updates ([#1095](https://github.com/equinor/vscode-septic/issues/1095)) ([214080a](https://github.com/equinor/vscode-septic/commit/214080a2ab1cd2b7b9fe73cabb38c6956e7af678))
+
+
+### 📚 Documentation
+
+* update Septic documentation for latest ([#1084](https://github.com/equinor/vscode-septic/issues/1084)) ([addbe3d](https://github.com/equinor/vscode-septic/commit/addbe3dc4695752a09888d208c8f49be70217f99))
+* update Septic documentation for v3.14.2 ([#1091](https://github.com/equinor/vscode-septic/issues/1091)) ([7f192cc](https://github.com/equinor/vscode-septic/commit/7f192ccc7fcc3e4b88797bb260687fd2a0ac0785))
+
 ## [1.4.7](https://github.com/equinor/vscode-septic/compare/septic-config-lib-v1.4.6...septic-config-lib-v1.4.7) (2026-12-08)
 
 
