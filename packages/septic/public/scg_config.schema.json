@@ -292,7 +292,6 @@
           ]
         }
       },
-      "additionalProperties": false,
       "required": [
         "input"
       ]
