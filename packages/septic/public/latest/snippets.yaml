@@ -810,6 +810,8 @@
   - '       MeasTag=  "${2}.YX"'
   - '         IdTag=  ""'
   - '   NotValidTag=  "${2}.YXF"'
+  - '         Scale=  1'
+  - '        Offset=  0'
   description: Enviromental/Calculated Variable OPC Connection (Only Write)
   prefix: sopcevr
 - body:

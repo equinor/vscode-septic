@@ -7853,6 +7853,32 @@
     noCnfg: false
     nosnippet: false
     tags: []
+  - name: Scale
+    description: Nonzero divisor for MeasTag output
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '1'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
+  - name: Offset
+    description: Offset subtracted from Meas before scaling
+    dataType: float
+    list: false
+    enums: []
+    default:
+    - '0'
+    postfix: []
+    snippet: ''
+    calc: false
+    noCnfg: false
+    nosnippet: false
+    tags: []
 - name: SopcMvr
   description: Manipulated Variable OPC Connection
   parents:

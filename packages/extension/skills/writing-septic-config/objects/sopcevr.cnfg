@@ -6,3 +6,5 @@
        MeasTag=  ".YX"
          IdTag=  ""
    NotValidTag=  ".YXF"
+         Scale=  1
+        Offset=  0
