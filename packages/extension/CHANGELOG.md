@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.31.8](https://github.com/equinor/vscode-septic/compare/septic-config-v1.31.7...septic-config-v1.31.8) (2026-12-21)
+
+
+### 🧹 Chores
+
+* **deps-dev:** bump the minor-and-patch group with 2 updates ([#1099](https://github.com/equinor/vscode-septic/issues/1099)) ([1d5daae](https://github.com/equinor/vscode-septic/commit/1d5daae63d28749c8e70b82ae00d11d5cb3a98a8))
+* **deps:** bump the minor-and-patch group across 1 directory with 8 updates ([#1095](https://github.com/equinor/vscode-septic/issues/1095)) ([214080a](https://github.com/equinor/vscode-septic/commit/214080a2ab1cd2b7b9fe73cabb38c6956e7af678))
+* **deps:** bump vscode-languageclient from 11.0.1 to 12.0.0 ([#1101](https://github.com/equinor/vscode-septic/issues/1101)) ([3d4d1e5](https://github.com/equinor/vscode-septic/commit/3d4d1e5cc3e5a3e68ae923d8c086ba6884b28aca))
+
+
+### 📚 Documentation
+
+* update Septic documentation for latest ([#1084](https://github.com/equinor/vscode-septic/issues/1084)) ([addbe3d](https://github.com/equinor/vscode-septic/commit/addbe3dc4695752a09888d208c8f49be70217f99))
+* update Septic documentation for latest ([#1104](https://github.com/equinor/vscode-septic/issues/1104)) ([575c4d2](https://github.com/equinor/vscode-septic/commit/575c4d24b7b2b913f15f64654dd53e41255d0c83))
+* update Septic documentation for v3.14.2 ([#1091](https://github.com/equinor/vscode-septic/issues/1091)) ([7f192cc](https://github.com/equinor/vscode-septic/commit/7f192ccc7fcc3e4b88797bb260687fd2a0ac0785))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @equinor/septic-config-lib bumped to 1.4.8
+
 ## [1.31.7](https://github.com/equinor/vscode-septic/compare/septic-config-v1.31.6...septic-config-v1.31.7) (2026-12-08)
 
 
