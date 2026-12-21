@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.4.8](https://github.com/equinor/vscode-septic/compare/septic-config-lib-v1.4.7...septic-config-lib-v1.4.8) (2026-12-21)
+
+
+### 🧹 Chores
+
+* **deps:** bump glob from 14.0.8 to 14.0.9 ([#1097](https://github.com/equinor/vscode-septic/issues/1097)) ([cdde27c](https://github.com/equinor/vscode-septic/commit/cdde27c69649f9c8e6185e72ec5afa3983ebce10))
+* **deps:** bump glob from 14.0.9 to 15.0.0 ([#1102](https://github.com/equinor/vscode-septic/issues/1102)) ([6517f52](https://github.com/equinor/vscode-septic/commit/6517f527648a38d210dccbe1142ebe2dbc4be0e6))
+* **deps:** bump glob from 15.0.0 to 15.0.3 ([#1100](https://github.com/equinor/vscode-septic/issues/1100)) ([cabaa33](https://github.com/equinor/vscode-septic/commit/cabaa33ecd623bce35e453c41c3a26e4dd9d07c6))
+* **deps:** bump the minor-and-patch group across 1 directory with 8 updates ([#1095](https://github.com/equinor/vscode-septic/issues/1095)) ([214080a](https://github.com/equinor/vscode-septic/commit/214080a2ab1cd2b7b9fe73cabb38c6956e7af678))
+
+
+### 📚 Documentation
+
+* update Septic documentation for latest ([#1084](https://github.com/equinor/vscode-septic/issues/1084)) ([addbe3d](https://github.com/equinor/vscode-septic/commit/addbe3dc4695752a09888d208c8f49be70217f99))
+* update Septic documentation for latest ([#1104](https://github.com/equinor/vscode-septic/issues/1104)) ([575c4d2](https://github.com/equinor/vscode-septic/commit/575c4d24b7b2b913f15f64654dd53e41255d0c83))
+* update Septic documentation for v3.14.2 ([#1091](https://github.com/equinor/vscode-septic/issues/1091)) ([7f192cc](https://github.com/equinor/vscode-septic/commit/7f192ccc7fcc3e4b88797bb260687fd2a0ac0785))
+
 ## [1.4.7](https://github.com/equinor/vscode-septic/compare/septic-config-lib-v1.4.6...septic-config-lib-v1.4.7) (2026-12-08)
 
 
